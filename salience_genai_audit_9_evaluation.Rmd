@@ -1,0 +1,401 @@
+---
+title: "Salience GenAI v9: evaluation against the coder (gemma3 x prompt_4, phi4 x prompt_3)"
+output: html_document
+editor_options:
+  chunk_output_type: console
+---
+
+Runs the two best runs - `gemma_prompt_4` (gemma3:12b) and `phi_prompt_3` (phi4:14b) - on the
+validation articles where the coder linked at least one SCDB case. Settings, prompts, matcher
+and LLM cache are the same as v6/v8, so cached answers are reused.
+
+**The coder's validation data is the source of truth.** For each article:
+
+* **True positive** - a case the model returned that the coder also linked.
+* **False positive** - a case the model returned that the coder did *not* link. No exceptions:
+  a case being named in the article text does not rescue it.
+* **False negative (missed)** - a case the coder linked that the model did not return.
+
+The coder's cases are the `matched` rows of the coding export whose SCDB case was argued or
+decided within `DATE_WINDOW` days of the article (the same window the model's answers are
+limited to).
+
+Output: **`output/v9_evaluation.xlsx`** with sheets `Column_Definitions`, `Summary`,
+`Per_Article` and `False_Positives`.
+
+## 1. Settings
+
+```{r settings}
+if (!requireNamespace("openxlsx", quietly = TRUE)) install.packages("openxlsx")
+library(openxlsx)
+# Run from the repository root (open salience-llm.Rproj)
+Sys.setlocale("LC_TIME", "C")
+library(httr2); library(jsonlite)
+
+N_ARTICLES  <- 200     # cap; fewer qualify, so all matched articles are used
+SEED        <- 2026
+DATE_WINDOW <- 420     # case must be argued or decided within this many days
+N_CAND      <- 25      # candidate SCDB cases shown in prompt_4
+NUM_CTX     <- 8192
+OLLAMA      <- "http://localhost:11434"
+
+MODELS <- c(gemma = "gemma3:12b",
+            phi   = "phi4:14b")
+
+PAPERS <- c(LAT = "data/LAT_articles_with_id.csv", NYT = "data/NYT_articles_with_id.csv",
+            WaPo = "data/WaPo_articles_with_id.csv")
+dir.create("output/llm_cache", recursive = TRUE, showWarnings = FALSE)
+
+have <- vapply(resp_body_json(req_perform(request(paste0(OLLAMA, "/api/tags"))))$models,
+               function(m) m$name, "")
+for (m in setdiff(MODELS, have)) {
+  message("Pulling ", m, " ...")
+  request(paste0(OLLAMA, "/api/pull")) |>
+    req_body_json(list(model = m, stream = FALSE)) |>
+    req_timeout(7200) |> req_perform()
+}
+```
+
+## 2. SCDB, the name matcher and the candidate list
+
+```{r scdb}
+read_csv   <- function(p) read.csv(p, check.names = FALSE, colClasses = "character")
+parse_date <- function(x) {
+  out <- as.Date(x, format = "%b %d, %Y")
+  bad <- is.na(out); out[bad] <- as.Date(x[bad], format = "%m/%d/%Y"); out
+}
+words_of <- function(x) {
+  w <- strsplit(gsub("[^a-z0-9]+", " ", tolower(x)), " ")[[1]]
+  w <- w[nchar(w) >= 3 & !w %in% c("the","and","for","inc","llc","corp","company",
+                                    "petitioner","petitioners","respondent","respondents",
+                                    "supreme","court")]
+  if (length(w) >= 2) w <- c(w, paste(substr(w, 1, 1), collapse = ""))  # "fec", "epa"
+  unique(w)
+}
+sides_of <- function(x) lapply(strsplit(tolower(x), " v\\.? | vs\\.? ")[[1]], words_of)
+
+scdb <- read_csv("data/SCDB_2025_01_caseCentered_Citation.csv")
+scdb <- scdb[!duplicated(scdb$caseId), ]
+scdb$dec_date <- parse_date(scdb$dateDecision)
+scdb$arg_date <- parse_date(ifelse(nzchar(scdb$dateRearg), scdb$dateRearg, scdb$dateArgument))
+scdb$words    <- lapply(scdb$caseName, function(n) unique(unlist(sides_of(n))))
+n_cases <- table(unlist(scdb$words))
+weight  <- function(w) { x <- log(nrow(scdb) / (1 + as.numeric(n_cases[w]))); x[is.na(x)] <- 9; x }
+
+# "SORRELL, ATTORNEY GENERAL OF VERMONT, et al. v. IMS HEALTH INC." -> "SORRELL v. IMS HEALTH INC."
+short_name <- function(n) paste(trimws(sub(",.*", "", strsplit(n, " v\\. ")[[1]])), collapse = " v. ")
+
+near_pool <- function(pub_date) {
+  near <- function(d) !is.na(d) & abs(as.numeric(d - pub_date)) <= DATE_WINDOW
+  which(near(scdb$dec_date) | near(scdb$arg_date))
+}
+
+# Case name from the LLM -> SCDB caseId, or NA.
+# Rare words count more; the case must be argued/decided within DATE_WINDOW days.
+# Normally both sides of "X v. Y" must match. If only one side matches, it is
+# accepted when that side matches fully and is rare (e.g. "Cargill v. ATF").
+match_case <- function(name, pub_date) {
+  if (grepl("^\\s*petitioner v\\.? respondent\\s*$", name, ignore.case = TRUE))
+    return(NA_character_)                     # the placeholder from the instructions
+  q <- sides_of(name); q <- q[lengths(q) > 0]
+  if (!length(q)) return(NA_character_)
+  pool <- near_pool(pub_date)
+  if (!length(pool)) return(NA_character_)
+  score <- vapply(pool, function(r) {
+    cov <- vapply(q, function(s) sum(weight(intersect(s, scdb$words[[r]]))) / sum(weight(s)), 0)
+    w   <- scdb$words[[r]]
+    tie <- 0.2 * sum(weight(intersect(w, unlist(q)))) / sum(weight(w))
+    if (any(cov == 0)) {                       # one side missing
+      ok <- which(cov >= 0.99)
+      if (length(ok) && max(sapply(q[ok], function(s) sum(weight(s)))) >= 6)
+        return(0.6 + tie / 2)
+      return(0)
+    }
+    0.8 * mean(cov) + tie
+  }, 0)
+  if (max(score) < 0.6) return(NA_character_)
+  scdb$caseId[pool[which.max(score)]]
+}
+
+# Candidate cases for prompt_4: cases argued/decided near the article date,
+# ranked by how many (rare) caption words appear in the article, with a bonus
+# for cases decided or argued 0-3 days before the article.
+# (Tested on all 103 coded articles: the coder's case is in the top 25 ~83% of the time.)
+text_words <- function(x) unique(strsplit(gsub("[^a-z0-9]+", " ", tolower(x)), " ")[[1]])
+candidates <- function(text, pub_date, k = N_CAND) {
+  pool <- near_pool(pub_date)
+  if (!length(pool)) return(character())
+  tw <- text_words(text)
+  sc <- vapply(pool, function(r) {
+    w <- scdb$words[[r]]; tot <- sum(weight(w)); hit <- sum(weight(intersect(w, tw)))
+    v <- if (tot > 0) hit / tot * min(1, hit / 6) else 0
+    dd <- as.numeric(pub_date - c(scdb$dec_date[r], scdb$arg_date[r]))
+    if (any(dd %in% 0:3)) v <- v + 0.25
+    v
+  }, 0)
+  scdb$caseId[pool[order(-sc)][seq_len(min(k, length(pool)))]]
+}
+
+# Stage of the case on the article's date (the paper's rule)
+stage_of <- function(pub, arg, dec) {
+  if (!is.na(dec) && pub > dec) return("decision")
+  if (!is.na(arg) && abs(as.numeric(pub - arg)) <= 7) return("argument")
+  if (!is.na(arg) && pub > arg + 7) return("pending")
+  "early"
+}
+```
+
+## 3. Ask the LLM (answers are cached per model + prompt + settings)
+
+```{r llm}
+ask_llm <- function(model, system, user) {
+  opts <- list(temperature = 0, num_ctx = NUM_CTX, num_predict = 600)
+  f <- tempfile(); writeLines(paste(model, toJSON(opts, auto_unbox = TRUE), system, user), f,
+                              useBytes = TRUE)
+  file <- file.path("output/llm_cache", paste0(unname(tools::md5sum(f)), ".json"))
+  if (!file.exists(file)) {
+    resp <- tryCatch(
+      request(paste0(OLLAMA, "/api/chat")) |>
+        req_body_json(list(model = model, stream = FALSE, format = "json", options = opts,
+                           messages = list(list(role = "system", content = system),
+                                           list(role = "user", content = user)))) |>
+        req_timeout(600) |> req_perform(),
+      error = function(e) NULL)
+    if (is.null(resp)) {                      # stuck or failed: skip this article
+      message("\n  ", model, " timed out on one article - skipped")
+      return(list())
+    }
+    writeLines(resp_body_json(resp)$message$content, file)
+  }
+  tryCatch(fromJSON(file, simplifyVector = FALSE), error = function(e) list())
+}
+
+# Pull case names (or candidate numbers) out of any of the answer shapes
+answer_items <- function(ans) {
+  x <- ans$cases
+  if (is.null(x) && !is.null(ans$mentions))
+    x <- lapply(ans$mentions, function(m) if (is.list(m)) m$case else m)
+  x <- unlist(x)
+  x[!is.na(x) & nzchar(trimws(as.character(x)))]
+}
+```
+
+## 4. The two prompts (unchanged from v5)
+
+```{r prompts}
+ANSWER <- paste('Answer with JSON only: {"cases": ["Petitioner v. Respondent", ...]}.',
+                'Use the case name the Supreme Court uses, petitioner first,',
+                'e.g. "Dobbs v. Jackson Women\'s Health Organization".',
+                'If there is none, answer {"cases": []}.')
+
+PROMPTS <- list(
+  # Prompt 3: the case(s) the article is reporting on (ignore old background cases)
+  prompt_3 = paste(
+    "Which U.S. Supreme Court case or cases is this newspaper article reporting on",
+    "or commenting on? Include cases that, at the publication date, were pending",
+    "at the Court, had just been argued, or had been decided within the last year",
+    "(the cert grant, oral argument, ruling or its aftermath is the news).",
+    "Ignore old landmark cases cited only as background (e.g. Roe v. Wade,",
+    "Brown v. Board). Give the case name even if the article only describes it.",
+    ANSWER),
+
+  # Prompt 4: pick from a numbered list of SCDB candidates (list added per article)
+  prompt_4 = paste(
+    "You will get a newspaper article and a numbered list of U.S. Supreme Court",
+    "cases that were argued or decided around the article's date.",
+    "Which of the listed cases does the article discuss or refer to - by name,",
+    "by a party's name, or by clearly describing the dispute or the ruling?",
+    "Include cases mentioned only briefly. Do not guess: pick a case only if the",
+    "article really refers to it.",
+    'Answer with JSON only: {"cases": [numbers]}, e.g. {"cases": [2, 7]}.',
+    'If none, answer {"cases": []}.')
+)
+
+# Only the two winning runs
+RUNS <- data.frame(model  = c("gemma",    "phi"),
+                   prompt = c("prompt_4", "prompt_3"),
+                   stringsAsFactors = FALSE)
+RUNS$col <- paste0(RUNS$model, "_", RUNS$prompt)   # gemma_prompt_4, phi_prompt_3
+```
+
+## 5. The 103 validation articles with a coded case
+
+```{r sample}
+arts <- do.call(rbind, lapply(names(PAPERS), function(p) {
+  a <- read_csv(PAPERS[[p]])
+  data.frame(paper = p, articleId = trimws(a$articleId), headline = a$Headline,
+             pub_date = parse_date(a[["Publication date"]]),
+             text = substr(paste(a$Headline, a$Abstract, a[["Full text"]]), 1, 12000))
+}))
+
+# coder's cases: matched SCDB cases only, inside the date window
+coded <- read_csv("data/coding_export_TC_2026-09-14.csv")
+coded <- coded[coded$matchStatus == "matched" & coded$caseId %in% scdb$caseId, ]
+arts$true_ids <- vapply(seq_len(nrow(arts)), function(i) {
+  ids <- coded$caseId[coded$paper == arts$paper[i] & coded$articleId == arts$articleId[i]]
+  s   <- scdb[scdb$caseId %in% ids, ]
+  near <- function(d) !is.na(d) & abs(as.numeric(d - arts$pub_date[i])) <= DATE_WINDOW
+  paste(sort(s$caseId[near(s$dec_date) | near(s$arg_date)]), collapse = ";")
+}, "")
+
+arts <- arts[nzchar(arts$true_ids), ]
+cat("Eligible articles with a coded case:", nrow(arts), "\n")
+set.seed(SEED)
+if (nrow(arts) > N_ARTICLES) arts <- arts[sample(nrow(arts), N_ARTICLES), ]
+arts <- arts[order(arts$paper, arts$pub_date), ]
+print(table(arts$paper))
+
+arts$cand <- lapply(seq_len(nrow(arts)), function(i) candidates(arts$text[i], arts$pub_date[i]))
+cat("Case-present articles:", nrow(arts), "\n")   # should be 103
+```
+
+## 6. Run the two models on these articles only
+
+```{r run}
+user_msg <- function(i, prompt) {
+  msg <- paste0("Publication date: ", format(arts$pub_date[i], "%B %d, %Y"),
+                "\n\nARTICLE:\n", arts$text[i])
+  if (prompt == "prompt_4") {
+    k <- match(arts$cand[[i]], scdb$caseId)
+    lab <- ifelse(!is.na(scdb$dec_date[k]) & scdb$dec_date[k] <= arts$pub_date[i],
+                  paste("decided", scdb$dec_date[k]),
+                  ifelse(!is.na(scdb$arg_date[k]), paste("argued", scdb$arg_date[k]),
+                         paste("decided", scdb$dec_date[k])))
+    msg <- paste0(msg, "\n\nCANDIDATE CASES:\n",
+                  paste0(seq_along(k), ". ", vapply(scdb$caseName[k], short_name, ""),
+                         " (", lab, ")", collapse = "\n"))
+  }
+  msg
+}
+
+raw <- arts[, c("paper", "articleId", "headline", "pub_date", "true_ids")]
+for (j in seq_len(nrow(RUNS))) {
+  m <- RUNS$model[j]; p <- RUNS$prompt[j]; col <- RUNS$col[j]
+  cat("\nrun:", col, "(", MODELS[[m]], ")\n")
+  res <- lapply(seq_len(nrow(arts)), function(i) {
+    cat("  ", i, "/", nrow(arts), "\r")
+    items <- as.character(answer_items(ask_llm(MODELS[[m]], PROMPTS[[p]], user_msg(i, p))))
+    if (!length(items)) return(c(raw = "", ids = ""))
+    if (p == "prompt_4") {
+      num <- suppressWarnings(as.integer(items))
+      ids <- c(arts$cand[[i]][num[!is.na(num) & num >= 1 & num <= length(arts$cand[[i]])]],
+               vapply(items[is.na(num)], match_case, "", pub_date = arts$pub_date[i]))
+    } else {
+      ids <- vapply(items, match_case, "", pub_date = arts$pub_date[i])
+    }
+    c(raw = paste(items, collapse = " | "),
+      ids = paste(sort(unique(na.omit(ids))), collapse = ";"))
+  })
+  arts[[col]] <- vapply(res, `[[`, "", "ids")
+  raw[[col]]  <- vapply(res, `[[`, "", "raw")
+}
+
+split_ids <- function(x) if (nzchar(x)) strsplit(x, ";")[[1]] else character()
+```
+
+## 7. Compare every article with the coder
+
+```{r compare}
+nm <- function(ids) paste(vapply(scdb$caseName[match(ids, scdb$caseId)], short_name, ""),
+                          collapse = " | ")
+
+per_article <- arts[, c("paper", "articleId", "headline", "pub_date")]
+per_article$coder_cases <- vapply(arts$true_ids, function(x) nm(split_ids(x)), "")
+fps <- list()
+counts <- list()
+
+for (cl in RUNS$col) {
+  tp <- fp <- fn <- character(nrow(arts)); n <- c(tp = 0, fp = 0, fn = 0, art_fp = 0)
+  for (i in seq_len(nrow(arts))) {
+    coder <- split_ids(arts$true_ids[i])
+    model <- split_ids(arts[[cl]][i])
+    hit <- intersect(model, coder); extra <- setdiff(model, coder); miss <- setdiff(coder, model)
+    tp[i] <- nm(hit); fp[i] <- nm(extra); fn[i] <- nm(miss)
+    n <- n + c(length(hit), length(extra), length(miss), length(extra) > 0)
+    for (id in extra)
+      fps[[length(fps) + 1]] <- data.frame(
+        run = cl, paper = arts$paper[i], articleId = arts$articleId[i],
+        headline = arts$headline[i], pub_date = arts$pub_date[i],
+        coder_cases = per_article$coder_cases[i],
+        fp_caseId = id, fp_case = nm(id),
+        model_raw_answer = raw[[cl]][i])
+  }
+  per_article[[paste0(cl, "_true_positives")]]  <- tp
+  per_article[[paste0(cl, "_false_positives")]] <- fp
+  per_article[[paste0(cl, "_missed")]]          <- fn
+  counts[[cl]] <- n
+}
+fp_tab <- do.call(rbind, fps)
+fp_tab <- fp_tab[order(fp_tab$run, fp_tab$paper, fp_tab$pub_date), ]
+```
+
+## 8. Summary
+
+```{r summary}
+summ <- do.call(rbind, lapply(RUNS$col, function(cl) {
+  n <- counts[[cl]]
+  precision <- n[["tp"]] / (n[["tp"]] + n[["fp"]])
+  recall    <- n[["tp"]] / (n[["tp"]] + n[["fn"]])
+  data.frame(run = cl, articles = nrow(arts),
+             coder_cases = n[["tp"]] + n[["fn"]],
+             true_positives = n[["tp"]], false_positives = n[["fp"]],
+             false_negatives = n[["fn"]],
+             articles_with_fp = n[["art_fp"]],
+             precision = round(precision, 3), recall = round(recall, 3),
+             f1 = round(2 * precision * recall / (precision + recall), 3))
+}))
+print(summ, row.names = FALSE)
+```
+
+## 9. Column definitions and Excel file
+
+```{r write}
+defs <- data.frame(rbind(
+  c("Summary", "run", "Model x prompt being evaluated. gemma_prompt_4 = gemma3:12b picking from a numbered list of 25 SCDB candidate cases; phi_prompt_3 = phi4:14b naming the case(s) freely.", "gemma_prompt_4"),
+  c("Summary", "articles", "Number of validation articles evaluated (articles where the coder linked at least one SCDB case inside the date window).", "102"),
+  c("Summary", "coder_cases", "Total number of (article, case) pairs the coder linked across all articles. This is the ground truth; equals true_positives + false_negatives.", "122 - e.g. an article where the coder linked two cases counts as 2"),
+  c("Summary", "true_positives", "Cases the model returned that the coder also linked for the same article.", "Article LAT 110: coder linked Crawford v. Metropolitan Government; model returned Crawford -> 1 true positive"),
+  c("Summary", "false_positives", "Cases the model returned that the coder did NOT link for that article. Counted strictly against the coder - even if the case is mentioned in the article.", "Same article: model also returned Kennedy v. Plan Administrator and United States v. Eurodif -> 2 false positives"),
+  c("Summary", "false_negatives", "Cases the coder linked that the model did not return (missed cases).", "Article LAT 84: coder linked United States v. Comstock; gemma returned nothing -> 1 false negative"),
+  c("Summary", "articles_with_fp", "Number of articles with at least one false positive.", "If 84 of 102 articles have >= 1 wrong extra case -> 84"),
+  c("Summary", "precision", "true_positives / (true_positives + false_positives). Share of the model's returned cases that the coder agrees with.", "97 / (97 + 239) = 0.289 -> about 29% of returned cases are correct"),
+  c("Summary", "recall", "true_positives / (true_positives + false_negatives). Share of the coder's cases the model found.", "97 / (97 + 25) = 0.795 -> the model finds about 80% of coded cases"),
+  c("Summary", "f1", "Harmonic mean of precision and recall: 2 * P * R / (P + R). One number balancing both.", "2 * 0.289 * 0.795 / (0.289 + 0.795) = 0.424"),
+  c("Per_Article / False_Positives", "paper", "Newspaper: LAT (Los Angeles Times), NYT (New York Times), WaPo (Washington Post).", "LAT"),
+  c("Per_Article / False_Positives", "articleId", "Article ID within that paper's file (paper + articleId identifies the article).", "110"),
+  c("Per_Article / False_Positives", "headline", "Article headline.", "Ruling against retaliation; Justices say workers assisting a harassment probe are as protected..."),
+  c("Per_Article / False_Positives", "pub_date", "Publication date of the article.", "2009-01-27"),
+  c("Per_Article / False_Positives", "coder_cases", "The case(s) the coder linked to the article (ground truth), as short SCDB names, separated by ' | '.", "VICKY S. CRAWFORD v. METROPOLITAN GOVERNMENT OF NASHVILLE AND DAVIDSON COUNTY"),
+  c("Per_Article", "<run>_true_positives", "For that run: the model's cases that match the coder's cases. Empty = none correct.", "gemma_prompt_4_true_positives = VICKY S. CRAWFORD v. METROPOLITAN GOVERNMENT ..."),
+  c("Per_Article", "<run>_false_positives", "For that run: the model's cases the coder did not link. Empty = no false positives in this article.", "gemma_prompt_4_false_positives = KARI E. KENNEDY v. PLAN ADMINISTRATOR ... | UNITED STATES v. EURODIF S. A."),
+  c("Per_Article", "<run>_missed", "For that run: the coder's cases the model did not return (false negatives). Empty = nothing missed.", "gemma_prompt_4_missed = UNITED STATES v. GRAYDON EARL COMSTOCK (article LAT 84)"),
+  c("False_Positives", "run", "Which run produced this false positive. One row per (run, article, wrong case).", "phi_prompt_3"),
+  c("False_Positives", "fp_caseId", "SCDB caseId of the wrongly returned case, to look it up in the SCDB file.", "2008-017"),
+  c("False_Positives", "fp_case", "Short SCDB name of the wrongly returned case.", "KARI E. KENNEDY v. PLAN ADMINISTRATOR FOR DUPONT SAVINGS AND INVESTMENT PLAN"),
+  c("False_Positives", "model_raw_answer", "What the model actually answered for the article, before matching to SCDB. prompt_4 answers are candidate-list numbers; prompt_3 answers are case names.", "Article LAT 110 - gemma_prompt_4: '1 | 3 | 6' (candidates 1, 3 and 6); phi_prompt_3: 'Burlington Northern & Santa Fe Railway Co. v. ...'")
+), stringsAsFactors = FALSE)
+names(defs) <- c("sheet", "column", "definition", "example")
+
+wb <- createWorkbook()
+hs <- createStyle(textDecoration = "bold", fgFill = "#DDEBF7", border = "bottom")
+add <- function(name, df) {
+  addWorksheet(wb, name)
+  writeData(wb, name, df, headerStyle = hs)
+  freezePane(wb, name, firstRow = TRUE)
+  addFilter(wb, name, rows = 1, cols = seq_len(ncol(df)))
+  setColWidths(wb, name, cols = seq_len(ncol(df)), widths = "auto")
+}
+add("Column_Definitions", defs)
+setColWidths(wb, "Column_Definitions", cols = 1:4, widths = c(28, 26, 90, 70))
+addStyle(wb, "Column_Definitions", createStyle(wrapText = TRUE, valign = "top"),
+         rows = 2:(nrow(defs) + 1), cols = 1:4, gridExpand = TRUE)
+add("Summary", summ)
+add("Per_Article", per_article)
+setColWidths(wb, "Per_Article", cols = which(grepl("headline|coder_cases|_true_positives|_false_positives|_missed",
+                                                   names(per_article))), widths = 45)
+add("False_Positives", fp_tab)
+setColWidths(wb, "False_Positives", cols = match(c("headline", "coder_cases", "fp_case", "model_raw_answer"),
+                                                 names(fp_tab)), widths = c(45, 45, 45, 50))
+saveWorkbook(wb, "output/v9_evaluation.xlsx", overwrite = TRUE)
+cat("Wrote Output/v9_evaluation.xlsx\n")
+```

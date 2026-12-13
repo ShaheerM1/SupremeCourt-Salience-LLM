@@ -1,0 +1,5 @@
+"column","type","match","missed","extra","recall","precision","f1"
+"gemma_prompt_4","single run",97,25,239,0.8,0.29,0.43
+"phi_prompt_3","single run",100,22,22,0.82,0.82,0.82
+"either","ensemble",117,5,253,0.96,0.32,0.48
+"both","ensemble",80,42,8,0.66,0.91,0.77

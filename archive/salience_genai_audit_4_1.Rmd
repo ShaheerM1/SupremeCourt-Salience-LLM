@@ -1,0 +1,244 @@
+---
+title: "Salience GenAI v4: match each article to a case and stage (Llama vs Qwen)"
+output: html_document
+editor_options:
+  chunk_output_type: console
+---
+
+For each article: **(1)** the LLM names the Supreme Court case(s) it covers,
+**(2)** R finds that case in SCDB (argued/decided near the article date),
+**(3)** the stage comes from the dates: early / argument / pending / decision.
+
+10 articles per paper (30 total) x 3 prompts x 2 models (180 LLM calls).
+Result: **one file**, `output/prompt_results.csv`, one row per article + case,
+with one flag column per model and prompt (e.g. `qwen_prompt_2`).
+
+## 1. Settings
+
+```{r settings}
+# Run from the repository root (open salience-llm.Rproj)
+Sys.setlocale("LC_TIME", "C")
+library(httr2); library(jsonlite)
+
+N_PER_PAPER <- 10      # articles sampled from each paper
+SEED        <- 2026
+DATE_WINDOW <- 420     # case must be argued or decided within this many days
+
+# Models to compare: short identifier = Ollama model tag
+MODELS <- c(llama = "llama3.1:8b",
+            qwen  = "qwen2.5:14b")
+
+PAPERS <- c(LAT = "data/LAT_articles_with_id.csv", NYT = "data/NYT_articles_with_id.csv",
+            WaPo = "data/WaPo_articles_with_id.csv")
+dir.create("output/llm_cache", recursive = TRUE, showWarnings = FALSE)
+```
+
+## 2. SCDB and the name matcher
+
+```{r scdb}
+read_csv   <- function(p) read.csv(p, check.names = FALSE, colClasses = "character")
+parse_date <- function(x) {
+  out <- as.Date(x, format = "%b %d, %Y")
+  bad <- is.na(out); out[bad] <- as.Date(x[bad], format = "%m/%d/%Y"); out
+}
+words_of <- function(x) {
+  w <- strsplit(gsub("[^a-z0-9]+", " ", tolower(x)), " ")[[1]]
+  w <- w[nchar(w) >= 3 & !w %in% c("the","and","for","inc","llc","corp","company",
+                                    "petitioner","respondent","supreme","court")]
+  if (length(w) >= 2) w <- c(w, paste(substr(w, 1, 1), collapse = ""))  # "fec", "epa"
+  unique(w)
+}
+sides_of <- function(x) lapply(strsplit(tolower(x), " v\\.? | vs\\.? ")[[1]], words_of)
+
+scdb <- read_csv("data/SCDB_2025_01_caseCentered_Citation.csv")
+scdb <- scdb[!duplicated(scdb$caseId), ]
+scdb$dec_date <- parse_date(scdb$dateDecision)
+scdb$arg_date <- parse_date(ifelse(nzchar(scdb$dateRearg), scdb$dateRearg, scdb$dateArgument))
+scdb$words    <- lapply(scdb$caseName, function(n) unique(unlist(sides_of(n))))
+n_cases <- table(unlist(scdb$words))
+weight  <- function(w) { x <- log(nrow(scdb) / (1 + as.numeric(n_cases[w]))); x[is.na(x)] <- 9; x }
+
+# Case name from the LLM -> SCDB caseId, or NA.
+# Both sides of "X v. Y" must match, rare words count more, and the case must
+# be argued or decided within DATE_WINDOW days of the article.
+match_case <- function(name, pub_date) {
+  q <- sides_of(name); q <- q[lengths(q) > 0]
+  if (!length(q)) return(NA_character_)
+  near <- function(d) !is.na(d) & abs(as.numeric(d - pub_date)) <= DATE_WINDOW
+  pool <- which(near(scdb$dec_date) | near(scdb$arg_date))
+  if (!length(pool)) return(NA_character_)
+  score <- vapply(pool, function(r) {
+    cov <- vapply(q, function(s) sum(weight(intersect(s, scdb$words[[r]]))) / sum(weight(s)), 0)
+    if (any(cov == 0)) return(0)
+    w <- scdb$words[[r]]                       # tie-break: prefer the closer caption
+    0.8 * mean(cov) + 0.2 * sum(weight(intersect(w, unlist(q)))) / sum(weight(w))
+  }, 0)
+  if (max(score) < 0.6) return(NA_character_)
+  scdb$caseId[pool[which.max(score)]]
+}
+
+# Stage of the case on the article's date (the paper's rule)
+stage_of <- function(pub, arg, dec) {
+  if (!is.na(dec) && pub > dec) return("decision")
+  if (!is.na(arg) && abs(as.numeric(pub - arg)) <= 7) return("argument")
+  if (!is.na(arg) && pub > arg + 7) return("pending")
+  "early"
+}
+```
+
+## 3. Ask the LLM (answers are cached per model)
+
+```{r llm}
+ask_llm <- function(model, system, user) {
+  f <- tempfile(); writeLines(paste(model, system, user), f, useBytes = TRUE)
+  file <- file.path("output/llm_cache", paste0(unname(tools::md5sum(f)), ".json"))
+  if (!file.exists(file)) {
+    resp <- tryCatch(
+      request("http://localhost:11434/api/chat") |>
+        req_body_json(list(model = model, stream = FALSE, format = "json",
+                           options = list(temperature = 0, num_ctx = 4096, num_predict = 400),
+                           messages = list(list(role = "system", content = system),
+                                           list(role = "user", content = user)))) |>
+        req_timeout(300) |> req_perform(),     # 14B is slower: longer timeout
+      error = function(e) NULL)
+    if (is.null(resp)) {                      # stuck or failed: skip this article
+      message("\n  ", model, " timed out on one article - skipped")
+      return(list())
+    }
+    writeLines(resp_body_json(resp)$message$content, file)
+  }
+  tryCatch(fromJSON(file, simplifyVector = FALSE), error = function(e) list())
+}
+```
+
+## 4. The prompts
+
+```{r prompts}
+ANSWER <- paste('Answer with JSON only: {"cases": ["Petitioner v. Respondent", ...]}.',
+                'Use short case names like "Dobbs v. Jackson Women\'s Health".',
+                'If there is none, answer {"cases": []}.')
+
+PROMPTS <- list(
+  # Prompt 1: only cases mentioned by name
+  prompt_1 = paste(
+    "List every U.S. Supreme Court case that this newspaper article mentions by name.",
+    "Do not list lower-court or state-court cases.", ANSWER),
+
+  # Prompt 2: cases named OR clearly described
+  prompt_2 = paste(
+    "List every U.S. Supreme Court case this newspaper article is about or mentions.",
+    "Count a case if it is named, or if it is clearly described and you are sure",
+    "of its name (e.g. 'the travel ban case' = Trump v. Hawaii).",
+    "Do not list lower-court or state-court cases, laws, or nominations.", ANSWER),
+
+  # Prompt 3: only the case the article is reporting on (ignore background cases)
+  prompt_3 = paste(
+    "Which U.S. Supreme Court case or cases is this newspaper article reporting on?",
+    "Only include cases that are pending at the Court or were recently decided",
+    "(the cert grant, oral argument, or ruling is news). Ignore old cases cited",
+    "only as background. Give the case name even if the article only describes it.",
+    ANSWER)
+)
+
+# One run = one model x one prompt; column names carry the model identifier
+RUNS <- expand.grid(prompt = names(PROMPTS), model = names(MODELS),
+                    stringsAsFactors = FALSE)
+RUNS$col <- paste0(RUNS$model, "_", RUNS$prompt)   # e.g. "qwen_prompt_2"
+```
+
+## 5. Sample 10 articles per paper that the coder linked to a case
+
+```{r sample}
+# all articles
+arts <- do.call(rbind, lapply(names(PAPERS), function(p) {
+  a <- read_csv(PAPERS[[p]])
+  data.frame(paper = p, articleId = trimws(a$articleId), headline = a$Headline,
+             pub_date = parse_date(a[["Publication date"]]),
+             text = substr(paste(a$Headline, a$Abstract, a[["Full text"]]), 1, 12000))
+}))
+
+# coder's cases, kept only if inside the date window (same rule as the pipeline)
+coded <- read_csv("data/coding_export_TC_2026-09-14.csv")
+coded <- coded[coded$caseId %in% scdb$caseId, ]
+arts$true_ids <- vapply(seq_len(nrow(arts)), function(i) {
+  ids <- coded$caseId[coded$paper == arts$paper[i] & coded$articleId == arts$articleId[i]]
+  s   <- scdb[scdb$caseId %in% ids, ]
+  near <- function(d) !is.na(d) & abs(as.numeric(d - arts$pub_date[i])) <= DATE_WINDOW
+  paste(sort(s$caseId[near(s$dec_date) | near(s$arg_date)]), collapse = ";")
+}, "")
+
+# keep only articles where the coder found a case, then sample 10 per paper
+arts <- arts[nzchar(arts$true_ids), ]
+set.seed(SEED)
+arts <- do.call(rbind, lapply(split(arts, arts$paper), function(d)
+  d[sample(nrow(d), min(N_PER_PAPER, nrow(d))), ]))
+print(table(arts$paper))
+```
+
+## 6. Run every model x prompt on the sample
+
+```{r run}
+find_cases <- function(text, pub_date, prompt, model) {
+  names <- unlist(ask_llm(model, prompt, text)$cases)
+  if (!length(names)) return("")
+  ids <- vapply(as.character(names), match_case, "", pub_date = pub_date)
+  paste(sort(unique(na.omit(ids))), collapse = ";")
+}
+
+for (j in seq_len(nrow(RUNS))) {
+  m <- RUNS$model[j]; p <- RUNS$prompt[j]; col <- RUNS$col[j]
+  cat("\nrun:", col, "(", MODELS[[m]], ")\n")
+  arts[[col]] <- vapply(seq_len(nrow(arts)), function(i) {
+    cat("  ", i, "/", nrow(arts), "\r")
+    find_cases(arts$text[i], arts$pub_date[i], PROMPTS[[p]], MODELS[[m]])
+  }, "")
+}
+```
+
+## 7. One file: one row per article + case, with a match flag per model x prompt
+
+Each row is one case for one article (found by the coder and/or any run).
+For each `<model>_<prompt>` column the flag says:
+`match` = run found the coder's case, `missed` = coder has it but the run
+didn't, `extra` = run found a case the coder didn't.
+
+```{r result}
+split_ids <- function(x) if (nzchar(x)) strsplit(x, ";")[[1]] else character()
+
+rows <- list()
+for (i in seq_len(nrow(arts))) {
+  coder <- split_ids(arts$true_ids[i])
+  found <- lapply(RUNS$col, function(cl) split_ids(arts[[cl]][i]))
+  names(found) <- RUNS$col
+  for (id in unique(c(coder, unlist(found)))) {
+    k <- match(id, scdb$caseId)
+    r <- data.frame(paper = arts$paper[i], articleId = arts$articleId[i],
+                    headline = arts$headline[i], pub_date = arts$pub_date[i],
+                    caseId = id, caseName = scdb$caseName[k],
+                    stage = stage_of(arts$pub_date[i], scdb$arg_date[k], scdb$dec_date[k]),
+                    in_coder = id %in% coder)
+    for (cl in RUNS$col)
+      r[[cl]] <- if (id %in% coder && id %in% found[[cl]]) "match" else
+                 if (id %in% coder) "missed" else if (id %in% found[[cl]]) "extra" else ""
+    rows[[length(rows) + 1]] <- r
+  }
+}
+out <- do.call(rbind, rows)
+out <- cbind(row_id = sprintf("%s_%s_%s", out$paper, out$articleId, out$caseId), out)
+write.csv(out, "output/prompt_results.csv", row.names = FALSE)
+
+# summary: how each model x prompt did
+summary <- data.frame(
+  model     = RUNS$model,
+  model_tag = unname(MODELS[RUNS$model]),
+  prompt    = RUNS$prompt,
+  match     = sapply(RUNS$col, function(cl) sum(out[[cl]] == "match")),
+  missed    = sapply(RUNS$col, function(cl) sum(out[[cl]] == "missed")),
+  extra     = sapply(RUNS$col, function(cl) sum(out[[cl]] == "extra")))
+summary$recall    <- round(summary$match / (summary$match + summary$missed), 2)
+summary$precision <- round(summary$match / pmax(summary$match + summary$extra, 1), 2)
+summary$f1        <- round(2 * summary$recall * summary$precision /
+                           pmax(summary$recall + summary$precision, 1e-9), 2)
+write.csv(summary, "output/prompt_summary.csv", row.names = FALSE)
+print(summary, row.names = FALSE)
+```

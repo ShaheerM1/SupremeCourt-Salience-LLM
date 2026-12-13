@@ -1,0 +1,232 @@
+---
+title: "Salience GenAI v7: false positives for gemma3 x prompt_4 and phi4 x prompt_3"
+output: html_document
+editor_options:
+  chunk_output_type: console
+---
+
+v6 only ran on articles the coder linked to a case, so its `extra` rows mix real
+false positives with cases the coder missed. This file gets the false positives two ways:
+
+* **A. Coded-negative articles.** Articles the coder read and marked as mentioning
+  no case (`no_cases_mentioned`, or reviewed with no mention). Any case a model returns
+  here is a false positive. Gives the false-positive rate per article (specificity).
+* **B. v6 extras, sorted.** Each extra on a coded-positive article is put in one class:
+  `coder_has_it_outside_window`, `coder_ambiguous`, `named_in_article` (possible coder
+  miss - check by hand) or `likely_false_positive`.
+
+Settings, prompts, matcher and cache are taken straight from `salience_genai_audit_6.Rmd`
+(chunks 1-4), so answers stay comparable and cached v6 calls are not re-run.
+
+Outputs:
+`output/v7_false_positives.csv` (one row per false-positive candidate, with a text snippet and an empty `review` column),
+`output/v7_fp_summary.csv` (counts and rates per run),
+`output/v7_negative_raw_answers.csv` (what each run said on the negative articles).
+
+## 1. Load v6 settings, SCDB, matcher, LLM call and prompts
+
+```{r setup}
+# Run from the repository root (open salience-llm.Rproj)
+code   <- readLines("salience_genai_audit_6.Rmd")
+starts <- grep("^```\\{r ", code)
+labels <- sub("^```\\{r ([A-Za-z0-9_]+).*", "\\1", code[starts])
+ends   <- grep("^```\\s*$", code)
+for (lb in c("settings", "scdb", "llm", "prompts")) {
+  s <- starts[match(lb, labels)]; e <- min(ends[ends > s])
+  eval(parse(text = code[(s + 1):(e - 1)]), envir = globalenv())
+}
+ENS <- list(either = 1, both = 2)   # same ensembles as v6
+
+N_NEG <- 400   # cap on coded-negative articles (374 qualify -> ~748 LLM calls). Lower it to test.
+```
+
+## 2. Articles and coder data
+
+```{r data}
+arts_all <- do.call(rbind, lapply(names(PAPERS), function(p) {
+  a <- read_csv(PAPERS[[p]])
+  data.frame(paper = p, articleId = trimws(a$articleId), headline = a$Headline,
+             pub_date = parse_date(a[["Publication date"]]),
+             text = substr(paste(a$Headline, a$Abstract, a[["Full text"]]), 1, 12000))
+}))
+arts_all$key <- paste(arts_all$paper, arts_all$articleId)
+
+coded_all <- read_csv("data/coding_export_TC_2026-09-14.csv")
+coded_all$key <- paste(coded_all$paper, trimws(coded_all$articleId))
+
+# Coded negative = every coder row for the article says "no case"
+is_neg_row <- coded_all$matchStatus == "no_cases_mentioned" |
+  (coded_all$matchStatus == "" & !nzchar(coded_all$caseMentioned) & coded_all$mentionNum == "0")
+neg_keys <- setdiff(unique(coded_all$key[is_neg_row]), unique(coded_all$key[!is_neg_row]))
+neg <- arts_all[arts_all$key %in% neg_keys, ]
+cat("Coded-negative articles:", nrow(neg), "\n"); print(table(neg$paper))
+set.seed(SEED)
+if (nrow(neg) > N_NEG) neg <- neg[sample(nrow(neg), N_NEG), ]
+neg <- neg[order(neg$paper, neg$pub_date), ]
+neg$cand <- lapply(seq_len(nrow(neg)), function(i) candidates(neg$text[i], neg$pub_date[i]))
+```
+
+## 3. Helpers: evidence snippet and whether the case is named in the text
+
+```{r helpers}
+# Rarest caption word of the case that appears in the article, with ~150 chars around it
+snippet_for <- function(text, id) {
+  w  <- scdb$words[[match(id, scdb$caseId)]]
+  tw <- text_words(text)
+  hit <- intersect(w, tw)
+  hit <- hit[nchar(hit) >= 4]
+  if (!length(hit)) return("")
+  best <- hit[which.max(weight(hit))]
+  pos  <- regexpr(paste0("\\b", best, "\\b"), tolower(text))
+  if (pos < 0) return("")
+  gsub("\\s+", " ", substr(text, max(1, pos - 150), pos + 150))
+}
+
+# Share of each side's (weighted) caption words found in the article.
+# Named = both sides >= 50%, or one rare side fully present (same idea as match_case).
+named_in_text <- function(text, id) {
+  r  <- match(id, scdb$caseId)
+  tw <- text_words(text)
+  s  <- sides_of(scdb$caseName[r]); s <- s[lengths(s) > 0]
+  cov <- vapply(s, function(x) sum(weight(intersect(x, tw))) / sum(weight(x)), 0)
+  all(cov >= 0.5) || any(cov >= 0.99 & vapply(s, function(x) sum(weight(x)), 0) >= 6)
+}
+```
+
+## 4. A. Run both models on the coded-negative articles
+
+```{r run_neg}
+user_msg_df <- function(d, i, prompt) {     # same text as v6's user_msg()
+  msg <- paste0("Publication date: ", format(d$pub_date[i], "%B %d, %Y"),
+                "\n\nARTICLE:\n", d$text[i])
+  if (prompt == "prompt_4") {
+    k <- match(d$cand[[i]], scdb$caseId)
+    lab <- ifelse(!is.na(scdb$dec_date[k]) & scdb$dec_date[k] <= d$pub_date[i],
+                  paste("decided", scdb$dec_date[k]),
+                  ifelse(!is.na(scdb$arg_date[k]), paste("argued", scdb$arg_date[k]),
+                         paste("decided", scdb$dec_date[k])))
+    msg <- paste0(msg, "\n\nCANDIDATE CASES:\n",
+                  paste0(seq_along(k), ". ", vapply(scdb$caseName[k], short_name, ""),
+                         " (", lab, ")", collapse = "\n"))
+  }
+  msg
+}
+
+raw_neg <- neg[, c("paper", "articleId", "headline", "pub_date")]
+for (j in seq_len(nrow(RUNS))) {
+  m <- RUNS$model[j]; p <- RUNS$prompt[j]; col <- RUNS$col[j]
+  cat("\nrun:", col, "(", MODELS[[m]], ") on negatives\n")
+  res <- lapply(seq_len(nrow(neg)), function(i) {
+    cat("  ", i, "/", nrow(neg), "\r")
+    items <- as.character(answer_items(ask_llm(MODELS[[m]], PROMPTS[[p]], user_msg_df(neg, i, p))))
+    if (!length(items)) return(c(raw = "", ids = ""))
+    if (p == "prompt_4") {
+      num <- suppressWarnings(as.integer(items))
+      ids <- c(neg$cand[[i]][num[!is.na(num) & num >= 1 & num <= length(neg$cand[[i]])]],
+               vapply(items[is.na(num)], match_case, "", pub_date = neg$pub_date[i]))
+    } else {
+      ids <- vapply(items, match_case, "", pub_date = neg$pub_date[i])
+    }
+    c(raw = paste(items, collapse = " | "),
+      ids = paste(sort(unique(na.omit(ids))), collapse = ";"))
+  })
+  neg[[col]]     <- vapply(res, `[[`, "", "ids")
+  raw_neg[[col]] <- vapply(res, `[[`, "", "raw")
+}
+split_ids <- function(x) if (nzchar(x)) strsplit(x, ";")[[1]] else character()
+for (e in names(ENS)) {
+  neg[[e]] <- vapply(seq_len(nrow(neg)), function(i) {
+    ids <- table(unlist(lapply(RUNS$col, function(cl) split_ids(neg[[cl]][i]))))
+    paste(sort(names(ids)[ids >= ENS[[e]]]), collapse = ";")
+  }, "")
+}
+FLAG_COLS <- c(RUNS$col, names(ENS))
+write.csv(raw_neg, "output/v7_negative_raw_answers.csv", row.names = FALSE)
+
+fp_neg <- do.call(rbind, lapply(seq_len(nrow(neg)), function(i) {
+  do.call(rbind, lapply(FLAG_COLS, function(cl) {
+    ids <- split_ids(neg[[cl]][i]); if (!length(ids)) return(NULL)
+    k <- match(ids, scdb$caseId)
+    data.frame(set = "coded_negative", paper = neg$paper[i], articleId = neg$articleId[i],
+               headline = neg$headline[i], pub_date = neg$pub_date[i], run = cl,
+               caseId = ids, short_name = vapply(scdb$caseName[k], short_name, ""),
+               candidate_rank = match(ids, neg$cand[[i]]),
+               named_in_article = vapply(ids, function(id) named_in_text(neg$text[i], id), TRUE),
+               fp_class = "coded_negative",
+               snippet = vapply(ids, function(id) snippet_for(neg$text[i], id), ""))
+  }))
+}))
+```
+
+## 5. B. Sort the v6 extras (coded-positive articles)
+
+```{r classify_extras}
+ext <- read.csv("output/v6_extras.csv", colClasses = "character")
+ext$pub_date <- as.Date(ext$pub_date)
+ext$key <- paste(ext$paper, ext$articleId)
+txt <- arts_all$text[match(ext$key, arts_all$key)]
+
+ext$fp_class <- vapply(seq_len(nrow(ext)), function(i) {
+  rows <- coded_all[coded_all$key == ext$key[i], ]
+  id   <- ext$caseId[i]
+  # coder linked this exact case, but v6 dropped it (outside DATE_WINDOW)
+  if (id %in% rows$caseId) return("coder_has_it_outside_window")
+  # coder flagged an ambiguous / unmatched mention that points to this case
+  amb <- rows[rows$matchStatus != "matched" & nzchar(paste0(rows$caseMentioned, rows$notes)), ]
+  if (nrow(amb)) {
+    if (any(grepl(id, amb$notes, fixed = TRUE))) return("coder_ambiguous")
+    cw <- unique(unlist(lapply(amb$caseMentioned, function(n) unlist(sides_of(n)))))
+    if (length(cw) && sum(weight(intersect(cw, scdb$words[[match(id, scdb$caseId)]]))) >= 6)
+      return("coder_ambiguous")
+  }
+  if (named_in_text(txt[i], id)) return("named_in_article")   # possible coder miss
+  "likely_false_positive"
+}, "")
+
+cand_v6 <- lapply(seq_len(nrow(ext)), function(i)
+  candidates(txt[i], ext$pub_date[i]))
+fp_pos <- data.frame(set = "coded_positive_extra", paper = ext$paper, articleId = ext$articleId,
+                     headline = ext$headline, pub_date = ext$pub_date, run = ext$run,
+                     caseId = ext$caseId, short_name = ext$short_name,
+                     candidate_rank = mapply(match, ext$caseId, cand_v6),
+                     named_in_article = vapply(seq_len(nrow(ext)),
+                                               function(i) named_in_text(txt[i], ext$caseId[i]), TRUE),
+                     fp_class = ext$fp_class,
+                     snippet = vapply(seq_len(nrow(ext)),
+                                      function(i) snippet_for(txt[i], ext$caseId[i]), ""))
+print(table(fp_pos$run, fp_pos$fp_class))
+```
+
+## 6. Write the false-positive file and summary
+
+```{r write}
+fp <- rbind(fp_neg, fp_pos)
+fp$review <- ""          # fill by hand: FP / coder_miss / unsure
+fp <- fp[order(fp$run, fp$set, fp$paper, fp$pub_date), ]
+write.csv(fp, "output/v7_false_positives.csv", row.names = FALSE)
+
+v6sum <- read.csv("output/v6_summary.csv")
+summ <- do.call(rbind, lapply(FLAG_COLS, function(cl) {
+  n <- function(set, cls = NULL) sum(fp$run == cl & fp$set == set &
+                                     (is.null(cls) | fp$fp_class %in% cls))
+  tp <- v6sum$match[v6sum$column == cl]
+  fp_strict <- n("coded_positive_extra", "likely_false_positive") + n("coded_negative")
+  fp_all    <- n("coded_positive_extra") + n("coded_negative")
+  data.frame(
+    run = cl,
+    neg_articles = nrow(neg),
+    neg_articles_with_fp = sum(nzchar(neg[[cl]])),
+    fp_rate_neg_articles = round(mean(nzchar(neg[[cl]])), 3),   # 1 - specificity
+    fp_on_neg = n("coded_negative"),
+    pos_extra_total = n("coded_positive_extra"),
+    pos_coder_outside_window = n("coded_positive_extra", "coder_has_it_outside_window"),
+    pos_coder_ambiguous = n("coded_positive_extra", "coder_ambiguous"),
+    pos_named_in_article = n("coded_positive_extra", "named_in_article"),
+    pos_likely_fp = n("coded_positive_extra", "likely_false_positive"),
+    tp_v6 = tp,
+    precision_all_extras = round(tp / (tp + fp_all), 2),
+    precision_likely_fp_only = round(tp / (tp + fp_strict), 2))
+}))
+write.csv(summ, "output/v7_fp_summary.csv", row.names = FALSE)
+print(summ, row.names = FALSE)
+```

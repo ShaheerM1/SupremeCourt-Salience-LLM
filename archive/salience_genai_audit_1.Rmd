@@ -1,0 +1,591 @@
+---
+title: "Salience GenAI — case + stage identification with full audit"
+output: html_document
+editor_options:
+  chunk_output_type: console
+---
+
+GenAI update of Clark, Lax & Rice, *Measuring the Political Salience of Supreme
+Court Cases*. A local LLM (Ollama) reads each article, names the Supreme Court
+case it covers, and says at what stage of that case the article ran. Output is
+the paper's `Stories_csn` count table.
+
+**Nothing is filtered by the model's own confidence.** Every article gets a row,
+each match is checked against the article text by R, and you choose the cutoff
+after reading the borderline cases.
+
+Run chunks in order. Chunks 1–8 define things, chunk 9 is the slow loop,
+chunks 10–13 are review, chunk 14 builds the final table.
+
+**Inputs needed in the working directory:** `SCDB_2025_01_caseCentered_Citation.csv`
+and the three article CSVs.
+
+---
+
+## 1. Working directory, settings
+
+```{r settings}
+# Run from the repository root (open salience-llm.Rproj)
+knitr::opts_knit$set(root.dir = "~/Documents/University Data/Salience - LLM")
+
+Sys.setlocale("LC_TIME", "C")   # so "Jun 27, 2010" parses in any system language
+options(error = NULL)           # plain errors, no debugger trap
+
+N_ARTICLES     <- 10                 # per newspaper. Inf = all 200 (~5 hours).
+OLLAMA_URL     <- "http://localhost:11434/api/chat"
+OLLAMA_MODEL   <- "llama3.1:8b"
+DATE_WINDOW    <- 420                # days around article date to search SCDB
+MAX_CANDIDATES <- 40                 # candidates shown to the LLM
+
+PAPERS <- c(
+  "LA Times"        = "data/LA Times articles sample 200.csv",
+  "NY Times"        = "data/NYT articles sample 200.csv",
+  "Washington Post" = "data/Washington Post articles sample 200.csv"
+)
+
+# tolerate spaces or underscores in the filenames
+PAPERS <- vapply(PAPERS, function(f) {
+  if (file.exists(f)) return(f)
+  alt <- c(gsub("_", " ", f), gsub(" ", "_", f))
+  hit <- alt[file.exists(alt)]
+  if (length(hit)) hit[1] else f
+}, character(1))
+
+STAGES <- c("early", "argument", "pending", "decision")
+
+print(data.frame(paper = names(PAPERS), file = unname(PAPERS),
+                 found = file.exists(PAPERS)), row.names = FALSE)
+```
+
+All three must say `TRUE` before going on. If not, check `list.files(pattern="csv")`.
+
+## 2. Packages, folders, helpers
+
+```{r setup-helpers}
+if (!requireNamespace("httr2", quietly = TRUE))
+  stop("Missing package. Run: install.packages('httr2')")
+if (!requireNamespace("jsonlite", quietly = TRUE))
+  stop("Missing package. Run: install.packages('jsonlite')")
+library(httr2); library(jsonlite)
+
+dir.create("output", showWarnings = FALSE)
+dir.create("output/llm_cache", showWarnings = FALSE, recursive = TRUE)
+
+`%||%` <- function(x, y)
+  if (is.null(x) || length(x) == 0 || (length(x) == 1 && is.na(x))) y else x
+
+read_csv <- function(path, ...) read.csv(path, check.names = FALSE,
+                                         colClasses = "character", ...)
+
+digest_str <- function(x) {
+  tf <- tempfile(); writeLines(x, tf, useBytes = TRUE)
+  on.exit(unlink(tf)); unname(tools::md5sum(tf))
+}
+
+parse_date <- function(x) {
+  x <- trimws(as.character(x))
+  out <- as.Date(rep(NA, length(x)))
+  for (fmt in c("%b %d, %Y", "%m/%d/%Y", "%Y-%m-%d")) {
+    todo <- is.na(out) & nzchar(x)
+    out[todo] <- suppressWarnings(as.Date(x[todo], format = fmt))
+  }
+  out
+}
+
+norm_txt <- function(x) gsub("[^a-z0-9 ]", " ", tolower(x))
+```
+
+Answers are cached on disk by article text. If you edit the prompt, clear the
+cache or the old answers come back unchanged.
+
+```{r clear-cache, eval=FALSE}
+unlink("output/llm_cache", recursive = TRUE)
+dir.create("output/llm_cache", recursive = TRUE)
+```
+
+## 3. Load SCDB, build word lists and IDF weights
+
+```{r load-scdb}
+STOPWORDS <- c("the","and","for","inc","llc","ltd","corp","corporation","co",
+               "et","al","ex","rel","united","states","state","city","county",
+               "department","commissioner","board","commission","district",
+               "attorney","general","secretary","director","governor")
+
+case_words <- function(name) {
+  w <- tolower(gsub("[^a-z ]", " ", tolower(name)))
+  w <- unique(strsplit(trimws(gsub(" +", " ", w)), " ")[[1]])
+  w[nchar(w) >= 4 & !(w %in% STOPWORDS)]
+}
+
+cat("Loading SCDB...\n")
+scdb <- read_csv("data/SCDB_2025_01_caseCentered_Citation.csv")
+scdb <- scdb[!duplicated(scdb$caseId), ]
+scdb$dec_date <- parse_date(scdb$dateDecision)
+scdb$arg_date <- parse_date(ifelse(nzchar(scdb$dateRearg), scdb$dateRearg,
+                                   scdb$dateArgument))
+scdb$words    <- lapply(scdb$caseName, case_words)
+
+# Inverse document frequency. "already" and "winter" are cheap, "strieff" and
+# "becerra" are expensive. This is what stops a common word driving a match.
+word_df <- table(unlist(scdb$words))
+idf     <- log(nrow(scdb) / (1 + as.numeric(word_df)))
+names(idf) <- names(word_df)
+
+cat("  ", nrow(scdb), "cases,", length(idf), "distinct name words\n")
+```
+
+## 4. Ollama call with on-disk cache
+
+```{r ask-llm}
+ask_llm <- function(system_prompt, user_prompt, cache_key) {
+  cache_file <- file.path("output/llm_cache", paste0(cache_key, ".json"))
+  if (file.exists(cache_file)) {
+    cached <- tryCatch(fromJSON(cache_file, simplifyVector = TRUE),
+                       error = function(e) NULL)
+    if (!is.null(cached)) return(cached)
+  }
+
+  resp <- request(OLLAMA_URL) |>
+    req_body_json(list(
+      model = OLLAMA_MODEL, stream = FALSE, format = "json",
+      options = list(temperature = 0),
+      messages = list(list(role = "system", content = system_prompt),
+                      list(role = "user",   content = user_prompt))
+    )) |>
+    req_timeout(180) |>
+    req_perform()
+
+  parsed <- fromJSON(resp_body_json(resp)$message$content, simplifyVector = TRUE)
+  write(toJSON(parsed, auto_unbox = TRUE, null = "null"), cache_file)
+  parsed
+}
+```
+
+## 5. Preflight
+
+```{r preflight}
+cat("Checking Ollama at", OLLAMA_URL, "with", OLLAMA_MODEL, "...\n")
+pf <- tryCatch(ask_llm('Reply with JSON only: {"ok": true}', "ping", "_preflight"),
+               error = function(e) e)
+if (inherits(pf, "error"))
+  stop("\nCan't reach Ollama / model '", OLLAMA_MODEL, "'.\n  ",
+       conditionMessage(pf), "\nIs `ollama serve` running? Does `ollama list` ",
+       "show that model?", call. = FALSE)
+cat("  OK\n")
+```
+
+## 6. Candidate retrieval
+
+```{r find-candidates}
+find_candidates <- function(article_text, pub_date) {
+  near <- scdb[
+    (!is.na(scdb$dec_date) & abs(as.numeric(scdb$dec_date - pub_date)) <= DATE_WINDOW) |
+    (!is.na(scdb$arg_date) & abs(as.numeric(scdb$arg_date - pub_date)) <= DATE_WINDOW), ]
+  if (!nrow(near)) return(near)
+
+  text_words <- unique(strsplit(gsub("[^a-z ]", " ", tolower(article_text)), " ")[[1]])
+  near$score <- vapply(near$words, function(w) {
+    m <- w[w %in% text_words]; if (!length(m)) 0 else sum(idf[m], na.rm = TRUE)
+  }, numeric(1))
+  near$hits <- vapply(near$words, function(w) sum(w %in% text_words), integer(1))
+
+  near <- near[near$hits > 0, ]          # zero overlap = not a candidate
+  near <- near[order(-near$score), ]
+  head(near, MAX_CANDIDATES)
+}
+```
+
+## 7. The prompt: case and stage in one call
+
+```{r prompt}
+IDENTIFY_SYSTEM <- paste(
+  "You analyse a newspaper article about the U.S. Supreme Court and answer",
+  "two questions: (1) which candidate case, if any, the article is about,",
+  "and (2) at what point in that case's life the article was published.",
+  "",
+  "QUESTION 1 - THE CASE",
+  "MOST ARTICLES ARE NOT ABOUT ANY CANDIDATE. Candidates were retrieved by",
+  "crude keyword overlap, so the list usually contains no correct answer.",
+  "Returning caseId: null is the normal, expected result. Never pick the",
+  "closest candidate as a consolation answer.",
+  "Return a caseId ONLY if the article refers to that specific case - by",
+  "party name, lower-court caption, a named litigant, or an unmistakable",
+  "description of that case's question before the Court.",
+  "Do NOT match on: a surname belonging to a judge or official rather than a",
+  "party; a common word shared with the caption (already, winter, general);",
+  "the same broad topic (abortion, gambling) when the article never refers",
+  "to that particular case; general Court news, nominations, cert denials.",
+  "",
+  "QUESTION 2 - THE STAGE",
+  "Compare the article's publication date to the chosen case's argument and",
+  "decision dates, both given to you. Choose exactly one:",
+  "  early    - published before oral argument: cert grant, case accepted,",
+  "             a preview of a dispute the Court has agreed to hear",
+  "  argument - published within about a week of oral argument, covering the",
+  "             hearing itself or the day's questioning",
+  "  pending  - published more than a week after argument but before the",
+  "             decision: argued and awaiting a ruling",
+  "  decision - published after the ruling came down, covering the outcome",
+  "If caseId is null, stage must be null too.",
+  "",
+  "evidence must be text COPIED VERBATIM from the article that names or",
+  "identifies the case. If you cannot copy such a span, return null.",
+  "stage_evidence is one short sentence saying why that stage fits.",
+  'Schema: {"caseId": string or null, "stage": one of',
+  '"early"/"argument"/"pending"/"decision" or null, "confidence": number,',
+  '"evidence": string, "stage_evidence": string}',
+  sep = "\n"
+)
+```
+
+## 8. Identification, verification, stage rule
+
+```{r identify}
+identify_case <- function(article_text, pub_date, candidates, cache_key) {
+  if (!nrow(candidates)) return(NULL)
+  cand_json <- toJSON(
+    data.frame(caseId = candidates$caseId, caseName = candidates$caseName,
+               dateArgument = format(candidates$arg_date),
+               dateDecision = format(candidates$dec_date)),
+    dataframe = "rows", auto_unbox = TRUE, na = "null")
+
+  user <- paste0("Article publication date: ", format(pub_date), "\n\n",
+                 "Candidate cases:\n", cand_json, "\n\nArticle:\n",
+                 substr(article_text, 1, 10000))
+
+  out <- tryCatch(ask_llm(IDENTIFY_SYSTEM, user, cache_key),
+                  error = function(e) {
+                    warning(cache_key, ": ", conditionMessage(e)); NULL })
+  if (is.null(out)) return(NULL)
+
+  caseId <- out$caseId %||% NA
+  if (is.null(caseId) || is.na(caseId) || !nzchar(as.character(caseId))) return(NULL)
+  caseId <- as.character(caseId)
+  if (!caseId %in% candidates$caseId) {
+    warning(cache_key, ": caseId not offered as candidate: ", caseId); return(NULL)
+  }
+
+  stage <- tolower(as.character(out$stage %||% ""))
+  if (!stage %in% STAGES) stage <- NA_character_
+
+  ev <- as.character(out$evidence %||% "")
+
+  # CHECK 1: is the quote really in the article?
+  in_article <- nzchar(ev) &&
+    grepl(gsub(" +", " ", norm_txt(ev)), gsub(" +", " ", norm_txt(article_text)),
+          fixed = TRUE)
+
+  # CHECK 2: does the quote contain a word from the case name?
+  cw <- scdb$words[[which(scdb$caseId == caseId)[1]]]
+  ev_words <- strsplit(trimws(gsub(" +", " ", norm_txt(ev))), " ")[[1]]
+  has_name <- any(cw %in% ev_words)
+
+  list(caseId = caseId, stage_llm = stage,
+       confidence = as.numeric(out$confidence %||% 0.5),
+       evidence = ev, stage_evidence = as.character(out$stage_evidence %||% ""),
+       evidence_in_article = in_article, evidence_has_case_name = has_name)
+}
+
+# The paper's rule: deterministic arithmetic on three dates.
+stage_for <- function(pub_date, arg_date, dec_date) {
+  if (!is.na(dec_date) && pub_date > dec_date)
+    return(if (as.numeric(pub_date - dec_date) <= 365) "decision" else NA)
+  if (!is.na(arg_date) && abs(as.numeric(pub_date - arg_date)) <= 7) return("argument")
+  if (!is.na(arg_date) && pub_date > arg_date + 7) return("pending")
+  if (!is.na(dec_date) && as.numeric(dec_date - pub_date) <= 365) return("early")
+  NA
+}
+
+# CHECK 3: does a "Roe v. Wade" style caption for this case appear anywhere?
+# LA Times writes "vs.", NYT and WaPo write "v." - accept both.
+caption_hit <- function(article_text, case_name) {
+  caps <- regmatches(article_text,
+                     gregexpr("[A-Z][A-Za-z\\-]+ vs?\\.? [A-Z][A-Za-z\\-]+",
+                              article_text))[[1]]
+  if (!length(caps)) return(FALSE)
+  cw <- case_words(case_name)
+  if (!length(cw)) return(FALSE)
+  cap_words <- unique(unlist(strsplit(tolower(paste(caps, collapse = " ")), "[^a-z]+")))
+  any(cw %in% cap_words)
+}
+```
+
+### Optional: one article end to end before committing
+
+```{r spot-check, eval=FALSE}
+a1 <- read_csv(PAPERS[["NY Times"]])[1, ]
+d1 <- parse_date(a1[["Publication date"]])
+t1 <- paste(a1[["Headline"]], a1[["Abstract"]], a1[["Full text"]])
+c1 <- find_candidates(t1, d1)
+head(c1[, c("caseId", "caseName", "hits", "score")], 10)
+identify_case(t1, d1, c1, cache_key = paste0("spot_", digest_str(t1)))
+```
+
+## 9. Main loop — every article gets a row
+
+```{r main-loop}
+rows <- list()
+for (paper in names(PAPERS)) {
+  path <- PAPERS[[paper]]
+  if (!file.exists(path)) { warning("Skipping ", paper, ": not found"); next }
+
+  articles <- read_csv(path)
+  articles <- head(articles, if (is.infinite(N_ARTICLES)) nrow(articles) else N_ARTICLES)
+  cat("\n", paper, ": ", nrow(articles), " articles\n", sep = "")
+
+  for (i in seq_len(nrow(articles))) {
+    a          <- articles[i, ]
+    article_id <- paste0(substr(gsub(" ", "", paper), 1, 3), i)
+    headline   <- a[["Headline"]] %||% ""
+    text <- paste(headline, a[["Abstract"]] %||% "", a[["Full text"]] %||% "")
+    cat("  [", i, "/", nrow(articles), "] ", substr(headline, 1, 60), "\n", sep = "")
+
+    rec <- list(newspaper = paper, article_id = article_id, row_in_file = i,
+                pub_date = NA_character_, headline = headline,
+                outcome = NA_character_, caseId = NA_character_,
+                caseName = NA_character_, stage = NA_character_,
+                stage_llm = NA_character_, stage_rule = NA_character_,
+                confidence = NA_real_, evidence_in_article = NA,
+                evidence_has_case_name = NA, caption_in_article = NA,
+                top_score = NA_real_, score_margin = NA_real_,
+                n_candidates = 0L, arg_date = NA_character_,
+                dec_date = NA_character_, evidence = NA_character_,
+                stage_evidence = NA_character_)
+
+    pub_date <- parse_date(a[["Publication date"]] %||% "")
+    if (length(pub_date) != 1 || is.na(pub_date)) {
+      rec$outcome <- "bad_date"; rows[[length(rows) + 1]] <- rec; next
+    }
+    rec$pub_date <- format(pub_date)
+
+    candidates       <- find_candidates(text, pub_date)
+    rec$n_candidates <- nrow(candidates)
+    if (!nrow(candidates)) {
+      rec$outcome <- "no_candidates"; rows[[length(rows) + 1]] <- rec; next
+    }
+    rec$top_score    <- candidates$score[1]
+    rec$score_margin <- if (nrow(candidates) > 1)
+      candidates$score[1] - candidates$score[2] else candidates$score[1]
+
+    match <- identify_case(text, pub_date, candidates,
+                           cache_key = paste0("id2_", article_id, "_", digest_str(text)))
+    if (is.null(match)) {
+      rec$outcome <- "llm_said_none"; rows[[length(rows) + 1]] <- rec; next
+    }
+
+    case <- scdb[scdb$caseId == match$caseId, ][1, ]
+    rec$caseId     <- match$caseId
+    rec$caseName   <- case$caseName
+    rec$confidence <- match$confidence
+    rec$evidence   <- match$evidence
+    rec$stage_evidence <- match$stage_evidence
+    rec$arg_date   <- format(case$arg_date)
+    rec$dec_date   <- format(case$dec_date)
+    rec$evidence_in_article    <- match$evidence_in_article
+    rec$evidence_has_case_name <- match$evidence_has_case_name
+    rec$caption_in_article     <- caption_hit(text, case$caseName)
+
+    stage_rule     <- stage_for(pub_date, case$arg_date, case$dec_date)
+    rec$stage_rule <- stage_rule
+    rec$stage_llm  <- match$stage_llm
+    rec$stage      <- if (!is.na(stage_rule)) stage_rule else match$stage_llm
+    rec$outcome    <- "matched"
+
+    rows[[length(rows) + 1]] <- rec
+  }
+}
+
+audit <- do.call(rbind, lapply(rows, function(r)
+  as.data.frame(r, stringsAsFactors = FALSE)))
+nrow(audit)
+```
+
+## 10. Trust score
+
+`trust` counts the three checks. It is computed by R from the article text, so
+unlike `confidence` the model cannot influence it.
+
+```{r trust}
+audit$trust <- with(audit,
+  ifelse(is.na(caseId), NA_integer_,
+    as.integer(evidence_in_article %in% TRUE) +
+    as.integer(evidence_has_case_name %in% TRUE) +
+    as.integer(caption_in_article %in% TRUE)))
+
+matched <- audit[audit$outcome == "matched", ]
+matched <- matched[order(matched$trust, matched$score_margin), ]   # worst first
+
+write.csv(audit,   "output/audit_all_articles.csv", row.names = FALSE)
+write.csv(matched, "output/audit_matches_worst_first.csv", row.names = FALSE)
+
+cat("=== outcomes ===\n");            print(table(audit$outcome, useNA = "ifany"))
+cat("\n=== trust (0 = no check passed, 3 = all) ===\n")
+print(table(matched$trust, useNA = "ifany"))
+cat("\n=== is confidence informative? ===\n")
+print(table(trust = matched$trust, confidence = matched$confidence))
+cat("\n=== rule vs LLM stage ===\n")
+print(table(rule = matched$stage_rule, llm = matched$stage_llm, useNA = "ifany"))
+```
+
+## 11. Attach the original article text
+
+Joins the article text back on by newspaper and row number. No LLM calls.
+
+```{r attach-text}
+text_lookup <- do.call(rbind, lapply(names(PAPERS), function(paper) {
+  path <- PAPERS[[paper]]
+  if (!file.exists(path)) return(NULL)
+  df <- read_csv(path)
+  df <- head(df, if (is.infinite(N_ARTICLES)) nrow(df) else N_ARTICLES)
+  data.frame(newspaper   = paper,
+             row_in_file = seq_len(nrow(df)),
+             abstract    = df[["Abstract"]]      %||% "",
+             full_text   = df[["Full text"]]     %||% "",
+             doc_type    = df[["Document type"]] %||% "",
+             url         = df[["Document URL"]]  %||% "",
+             stringsAsFactors = FALSE)
+}))
+
+audit_text <- merge(audit, text_lookup, by = c("newspaper", "row_in_file"),
+                    all.x = TRUE)
+
+cat("rows:", nrow(audit_text),
+    "| missing text:", sum(is.na(audit_text$full_text)),
+    "| median length:", median(nchar(audit_text$full_text), na.rm = TRUE), "chars\n")
+
+write.csv(audit_text, "output/audit_all_articles_with_text.csv", row.names = FALSE)
+```
+
+## 12. Readable review pages
+
+A CSV with 6,000-character cells is painful to read. This writes HTML instead:
+one block per article, verdict on top, full text below, **with the AI's quote
+highlighted in green** so you can see what it was pointing at.
+
+```{r review-html}
+make_review_html <- function(df, path, title = "Article review") {
+  esc <- function(x) {
+    x <- gsub("&", "&amp;", x, fixed = TRUE)
+    x <- gsub("<", "&lt;",  x, fixed = TRUE)
+    gsub(">", "&gt;", x, fixed = TRUE)
+  }
+  blocks <- vapply(seq_len(nrow(df)), function(i) {
+    r  <- df[i, ]
+    bt <- esc(r$full_text %||% "")
+    ev <- r$evidence
+    if (!is.na(ev) && nzchar(ev)) {
+      hit <- regexpr(esc(ev), bt, fixed = TRUE)
+      if (hit > 0) {
+        bt <- paste0(substr(bt, 1, hit - 1), "<mark>",
+                     substr(bt, hit, hit + attr(hit, "match.length") - 1),
+                     "</mark>", substr(bt, hit + attr(hit, "match.length"), nchar(bt)))
+      }
+    }
+    paste0(
+      "<div class='a'><h3>", esc(r$article_id), " &mdash; ",
+      esc(r$headline %||% ""), "</h3>",
+      "<p class='m'>", esc(r$newspaper), " | ", esc(r$pub_date %||% ""),
+      " | outcome: <b>", esc(r$outcome %||% ""), "</b>",
+      if (!is.na(r$caseId)) paste0(
+        " | case: <b>", esc(r$caseName), "</b> | stage: ", esc(r$stage %||% ""),
+        " | trust: <b>", r$trust, "</b>/3 | confidence: ", r$confidence) else "",
+      "</p>",
+      if (!is.na(r$evidence) && nzchar(r$evidence))
+        paste0("<p class='q'>AI quote: &ldquo;", esc(r$evidence), "&rdquo;</p>") else "",
+      "<div class='t'>", gsub("\n", "<br>", bt), "</div></div>")
+  }, character(1))
+
+  writeLines(c(
+    "<html><head><meta charset='utf-8'><title>", title, "</title><style>",
+    "body{font-family:Georgia,serif;max-width:820px;margin:2em auto;",
+    "line-height:1.5;padding:0 1em}",
+    ".a{border-top:2px solid #333;padding-top:1em;margin-bottom:3em}",
+    ".m{color:#555;font-size:.9em;font-family:sans-serif}",
+    ".q{background:#fffbe6;border-left:4px solid #e0c000;padding:.6em;",
+    "font-family:sans-serif;font-size:.9em}",
+    ".t{font-size:.95em;color:#222}mark{background:#b7f7b7}",
+    "h3{margin-bottom:.2em}</style></head><body>",
+    paste0("<h1>", title, "</h1><p class='m'>", nrow(df), " articles</p>"),
+    blocks, "</body></html>"), path)
+  cat("wrote", path, "\n")
+}
+
+make_review_html(audit_text, "output/review_all.html", "All articles")
+
+t3 <- audit_text[audit_text$outcome == "matched" &
+                 !is.na(audit_text$trust) & audit_text$trust == 3, ]
+if (nrow(t3)) make_review_html(t3, "output/review_trust3.html",
+                               "Matches passing all 3 checks")
+
+lowt <- audit_text[audit_text$outcome == "matched" &
+                   !is.na(audit_text$trust) & audit_text$trust <= 1, ]
+if (nrow(lowt)) make_review_html(lowt, "output/review_suspect.html",
+                                 "Suspect matches (trust 0-1)")
+```
+
+## 13. Review — read the worst first
+
+Find where the junk stops. That tells you the cutoff for chunk 14.
+
+```{r review}
+print(head(matched[, c("article_id", "headline", "caseName", "trust",
+                       "confidence", "score_margin", "stage")], 20),
+      row.names = FALSE)
+
+# read one article in full in the console
+show_article <- function(id) {
+  r <- audit_text[audit_text$article_id == id, ][1, ]
+  cat(strrep("=", 70), "\n", r$article_id, " | ", r$newspaper, " | ",
+      r$pub_date, "\n", r$headline, "\n", strrep("-", 70), "\n", sep = "")
+  cat("outcome:", r$outcome, "| case:", r$caseName %||% "-",
+      "| stage:", r$stage %||% "-", "| trust:", r$trust %||% NA, "\n")
+  cat("AI quote:", r$evidence %||% "-", "\n", strrep("-", 70), "\n")
+  cat(strwrap(r$full_text, width = 70), sep = "\n")
+}
+# show_article("NYT1")
+```
+
+## 14. Build Stories_csn
+
+Set `TRUST_MIN` from what chunk 13 showed you.
+
+```{r stories}
+TRUST_MIN <- 2
+
+keep <- audit[audit$outcome == "matched" & !is.na(audit$trust) &
+              audit$trust >= TRUST_MIN & !is.na(audit$stage), ]
+
+write.csv(keep, "output/article_case_identifications.csv", row.names = FALSE)
+
+stories <- if (nrow(keep)) {
+  aggregate(list(n_stories = rep(1L, nrow(keep))),
+            by = list(caseId = keep$caseId, caseName = keep$caseName,
+                      newspaper = keep$newspaper, stage = keep$stage),
+            FUN = sum)
+} else {
+  data.frame(caseId = character(), caseName = character(),
+             newspaper = character(), stage = character(), n_stories = integer())
+}
+
+write.csv(stories, "output/stories_by_case_stage_paper.csv", row.names = FALSE)
+
+cat("kept", nrow(keep), "of", sum(audit$outcome == "matched"),
+    "matches at trust >=", TRUST_MIN, "\n")
+if (nrow(keep)) print(table(keep$stage))
+head(stories)
+```
+
+---
+
+## Output files
+
+| file | what it is |
+|---|---|
+| `audit_all_articles.csv` | every article, matched or not |
+| `audit_all_articles_with_text.csv` | the same, plus the original article text |
+| `audit_matches_worst_first.csv` | matches only, most doubtful at the top |
+| `review_all.html` | readable version of everything, quote highlighted |
+| `review_trust3.html` | matches passing all three checks |
+| `review_suspect.html` | matches scoring 0–1, read these to set the cutoff |
+| `article_case_identifications.csv` | the matches you kept |
+| `stories_by_case_stage_paper.csv` | **Stories_csn** — the count table for the model |

@@ -1,0 +1,692 @@
+paper,articleId,pubYear,mentionNum,caseMentioned,caseId,matchStatus,courtLevel,contextSnippet,coderId,notes,scdbCaseName,scdbTerm,source,confirmed,flagged,reviewed
+NYT,1,2016,1,,2015-039,matched,scotus,,TC,,UTAH v. STRIEFF,2015,human,1,0,1
+NYT,2,2018,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,3,2017,1,Fisher v. University of Texas,,ambiguous,,"Though the Supreme Court's decision in Fisher v. University of Texas last year upheld the university's right to use race as a factor in admissions, affirmative action policies continue to be scrutinized. In t",TC,machine alternates: 2015-029; 2012-068 ,,,machine_confirmed,1,0,1
+NYT,4,2016,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,5,2017,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,6,2025,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,7,2017,1,"THOMAS VAN ORDEN v. RICK PERRY, IN HIS OFFICIAL CAPACITY AS GOVERNOR OF TEXAS AND CHAIRMAN, STATE PRESERVATION BOARD, et al.",2004-075,matched,scotus,,TC,,"THOMAS VAN ORDEN v. RICK PERRY, IN HIS OFFICIAL CAPACITY AS GOVERNOR OF TEXAS AND CHAIRMAN, STATE PRESERVATION BOARD, et al.",2004,human,1,0,1
+NYT,8,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,9,2021,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,10,2013,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,11,2023,1,Roe v. Wade,1972-048,matched,,"rights a litmus test, without alienating a broader group of more moderate voters that recoiled last year after the Supreme Court overturned Roe v. Wade, helping Democrats hold off an expected red wave. The House approved the bill on Wednesday almost entirely along party lines, on a vote of",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,11,2023,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+NYT,12,2013,1,Crawford v. Marion County Election Board,2007-035,matched,,"ough to suppress voting, especially among poor and minority Americans. One of the landmark cases in which such requirements were affirmed, Crawford v. Marion County Election Board, was decided at the Seventh Circuit in an opinion written by Judge Posner in 2007 and upheld by the Supreme Court in 2008. In a new book,",TC,,"WILLIAM CRAWFORD, et al., Petitioners v. MARION COUNTY ELECTION BOARD et al.",2007,machine_confirmed,1,0,1
+NYT,13,2024,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,14,2019,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,15,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,16,2014,1,Miranda v. Arizona,1965-122,matched,,"een responsible. The case helped bring an end to the death penalty in New York and was cited by the United States Supreme Court in the 1966 Miranda v. Arizona decision. Another client was Rubin (Hurricane) Carter, a former middleweight boxer found guilty of a triple homicide in Paterson, N.J., who",TC,,MIRANDA v. ARIZONA,1965,machine_confirmed,1,0,1
+NYT,17,2014,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,18,2010,1,Brown v. Board of Education,,ambiguous,,"t and small, the court often provides only limited or ambiguous guidance to lower courts. And it increasingly does so at enormous length. Brown v. Board of Education, the towering 1954 decision that held segregated public schools unconstitutional, managed to do its work in fewer than 4,000 words. When th",TC,machine alternates: 1954-085; 1953-069; 1952-015; 1952-001 ,,,machine_confirmed,1,0,1
+NYT,18,2010,2,PARENTS INVOLVED IN COMMUNITY SCHOOLS v. SEATTLE SCHOOL DISTRICT NO. 1 et al.,2006-073,matched,scotus,,TC,,PARENTS INVOLVED IN COMMUNITY SCHOOLS v. SEATTLE SCHOOL DISTRICT NO. 1 et al.,2006,human,1,0,1
+NYT,18,2010,3,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009-012,matched,scotus,,TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,human,1,0,1
+NYT,18,2010,4,"CITY OF ONTARIO, CALIFORNIA, et al. v. JEFF QUON et al.",2009-074,matched,scotus,,TC,,"CITY OF ONTARIO, CALIFORNIA, et al. v. JEFF QUON et al.",2009,human,1,0,1
+NYT,18,2010,5,"PHILIP MORRIS USA v. MAYOLA WILLIAMS, PERSONAL REPRESENTATIVE OF THE ESTATE OF JESSE D. WILLIAMS, DECEASED",2006-017,matched,scotus,,TC,,"PHILIP MORRIS USA v. MAYOLA WILLIAMS, PERSONAL REPRESENTATIVE OF THE ESTATE OF JESSE D. WILLIAMS, DECEASED",2006,human,1,0,1
+NYT,19,2020,0,,,,,,TC,,,,,,,1
+NYT,20,2019,1,Snepp v. United States,1979-032,matched,,"imposed on a handful of C.I.A. officials in the 1950s and has since ratcheted up to cover many more people and agencies. In a 1980 ruling, Snepp v. United States, the Supreme Court permitted the C.I.A. to seize the proceeds from a former officer who published a book without submitting it to the agenc",TC,,SNEPP v. UNITED STATES,1979,machine_confirmed,1,0,1
+NYT,21,2019,1,Shelby County v. Holder,2012-073,matched,,"whose aides issued a veto threat against it this week. The measure is a direct response to the 2013 Supreme Court decision in the case of Shelby County v. Holder, in which the justices invalidated a key portion of the law. They asserted that the federal oversight of elections was no longer necessary",TC,,SHELBY COUNTY v. HOLDER,2012,machine_confirmed,1,0,1
+NYT,22,2016,0,,,,,,TC,,,,,,,1
+NYT,23,2022,1,Roe v. Wade,1972-048,matched,,"on, the president of Catholics for Choice, who was disappointed after Mr. Biden's speech following the Supreme Court's decision to overturn Roe v. Wade. Dakota Hall, the executive director of the Alliance for Youth Action, which advocates on behalf of young people and people of color, said Mr. Biden had",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,24,2018,0,,,,,,TC,,,,,,,1
+NYT,25,2025,1,Roe v. Wade,1972-048,matched,,"u-know-what business.'' Starting in 2008, a group now called the Alliance Defending Freedom, which worked in recent years to help overturn Roe v. Wade, tried to manufacture a court challenge to the constitutionality of the law. The group organized pastors to speak about candidates and elec",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,25,2025,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+NYT,26,2011,1,Citizens United v. Federal Election Commission,2009-012,matched,,"ries. Common Cause maintains that Justice Thomas should have disqualified himself from last year's landmark campaign finance ruling in the Citizens United case, partly because of his ties to the Koch brothers. In a petition filed with the Justice Department last month, the advocacy group said",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+NYT,27,2011,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,28,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,29,2022,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,30,2017,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,31,2024,1,Campos-Chaves v. Garland and Garland,2023-017,matched,,"ere the hearing will be held and when, part of the Constitution's guarantee of due process. The petitioners in the cases before the court, Campos-Chaves v. Garland and Garland v. Singh and Mendez-Colin, Nos. 22-674 and 22-884, argue that for years, the Department of Homeland Security has used a flawed process that",TC,,CAMPOS-CHAVES v. GARLAND,2023,machine_confirmed,1,0,1
+NYT,32,2023,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,33,2022,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,34,2021,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,35,2022,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,36,2022,1,,,,,"unclear which case this is, but it says they may hear a case this term",TC,,,,human,1,0,1
+NYT,37,2023,1,Brown v. Board of Education,,ambiguous,,"020 election. Instead, as is his custom, Chief Justice Roberts focused on a historical episode, this one from Arkansas in the aftermath of Brown v. Board of Education, drawing lessons from it. ""The events of Little Rock teach about the importance of rule by law instead of by mob,"" he wrote. Chief Justice",TC,machine alternates: 1954-085; 1953-069; 1952-015; 1952-001 ,,,machine_confirmed,1,0,1
+NYT,37,2023,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+NYT,38,2019,1,Roe v. Wade,1972-048,matched,,"his central cause. According to a book Mr. Gitenstein published in 1992 about the confirmation fight, Mr. Biden feared Bork would overturn Roe v. Wade but told aides he did not see the case as ""great constitutional law."" More disturbing to him -- and, he believed, more likely to sway undec",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,39,2013,1,UNITED STATES v. WINDSOR,2012-079,matched,scotus,,TC,,UNITED STATES v. WINDSOR,2012,human,1,0,1
+NYT,40,2018,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,41,2008,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,42,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,43,2020,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,44,2022,1,Roe v. Wade,1972-048,matched,,"re out: What is Putin's off-ramp?"" Mr. Biden said, in a speech that was largely on domestic initiatives, the Supreme Court's overturning of Roe v. Wade and other issues central to the midterm elections. ""Where, where does he get off? Where does he find a way out? Where does he find himself",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,44,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+NYT,45,2017,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,46,2022,1,Roe v. Wade,1972-048,matched,,"he department said in a statement. The attack came nearly a week after the leak of a draft ruling by the Supreme Court that would overturn Roe v. Wade, the landmark decision that established a constitutional right to abortion. Wisconsin has a law banning abortions that predates Roe by more",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine,0,0,1
+NYT,46,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+NYT,47,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,48,2024,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,49,2018,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,50,2011,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,51,2015,1,OBERGEFELL v. HODGES,2014-070,matched,scotus,,TC,,OBERGEFELL v. HODGES,2014,human,1,0,1
+NYT,52,2023,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,53,2022,1,Students for Fair Admissions v. President and Fellows of Harvard College,2022-009,matched,,"record: 14 victories in Supreme Court cases. It is also known as a prolific filer of ""friend of the court"" briefs, including in support of Students for Fair Admissions, the Virginia-based group waging a legal battle against affirmative action at Harvard and North Carolina. Mr. Driver, the Yale professor,",TC,,STUDENTS FOR FAIR ADMISSIONS INC. v. PRESIDENT & FELLOWS OF HARVARD COLLEGE,2022,machine_confirmed,1,0,1
+NYT,54,2016,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,55,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,56,2017,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,57,2016,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,58,2024,1,Murthy v. Missouri,2023-041,matched,,"ublican-led states to curb the Biden administration's efforts to crack down on what it viewed as misinformation on social media. That case, Murthy v. Missouri, met with a rocky reception by the justices. Like the Murthy case, the N.R.A. argument centered on the line between coercion and persuasio",TC,,MURTHY v. MISSOURI,2023,machine_confirmed,1,0,1
+NYT,58,2024,2,NATIONAL RIFLE ASSOCIATION OF AMERICA v. VULLO,2023-042,matched,scotus,,TC,,NATIONAL RIFLE ASSOCIATION OF AMERICA v. VULLO,2023,human,1,0,1
+NYT,59,2025,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,60,2014,0,,,,,,TC,,,,,,,1
+NYT,61,2016,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,62,2021,0,,,no_cases_mentioned,,,TC,,,,,,,0
+NYT,63,2015,1,McCutcheon v. Federal Election Commission,2013-033,matched,,"urt decisions that allow wealthy individuals and corporations to make unlimited contributions to independent groups. During the 2012 case, McCutcheon v. Federal Election Commission, the Justice Department argued to the Supreme Court that allowing wealthy people to write huge checks would make politicians beholden to th",TC,,MCCUTCHEON v. FEC,2013,machine_confirmed,1,0,1
+NYT,64,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,65,2023,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,66,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,67,2021,1,,,,,,TC,Alabama Association of Realtors v. Department of Health and Human Services,,,human,1,0,1
+NYT,68,2016,0,,,no_cases_mentioned,,,TC,,,,,,,0
+NYT,69,2019,1,Roe v. Wade,1972-048,matched,,"Tammi Kromenaker runs the Red River Women's Clinic, the only clinic that provides abortions in North Dakota. Without Roe v. Wade, the Supreme Court decision that established a constitutional right to abortion, the state would ban her clinic, or any other within state",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,70,2025,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,71,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,72,2024,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,73,2013,1,,,,,,TC,"is writing about gilardi case, which was connected to hobby lobby",,,human,1,0,1
+NYT,74,2019,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,75,2008,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,76,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,77,2025,1,,,,," Learning Resources, Inc. v. Trump",TC," Learning Resources, Inc. v. Trump, but case name not in text",,,human,1,0,1
+NYT,78,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,79,2013,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,80,2010,1,Roe v. Wade,1972-048,matched,,"brisk, accessible, fair-minded and studded with surprises. Among them, Mr. Stern said, was how often Justice Brennan's votes in cases like Roe v. Wade, which established a constitutional right to abortion, were in tension with his personal views. ""He has discomfort with women in his workp",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,81,2015,1,Citizens United v. Federal Election Commission,2009-012,matched,,"ampaigns, is untraceable because of another cynical innovation -- ""social welfare"" nonprofit groups. Fueled by the Supreme Court's reckless Citizens United decision in 2010, which ended limits on campaign spending by corporations and unions, spending by exempt organizations that do not have to",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+NYT,82,2025,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,83,2024,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,84,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,85,2014,1,Schuette v. BAMN,,,,"firmation hearings, Justice Sotomayor disavowed the remark, saying it was a ""rhetorical flourish that fell flat."" Last month's dissent, in Schuette v. BAMN, was a mix of legal analysis, historical overview and policy arguments. It looked closely at the governing precedents, reminded readers of",TC,,,,machine_confirmed,1,0,1
+NYT,86,2014,1,Atkins v. Virginia,2001-070,matched,,"tes to decide for themselves how to determine who is ""mentally retarded"" and so ineligible for execution under the court's 2002 decision in Atkins v. Virginia. The Atkins decision gave states substantial discretion and only general guidance. It said a finding of intellectual disability requires proof of three",TC,,DARYL RENARD ATKINS v. VIRGINIA,2001,machine_confirmed,1,0,1
+NYT,86,2014,2,HALL v. FLORIDA,2013-046,matched,scotus,,TC,,HALL v. FLORIDA,2013,human,1,0,1
+NYT,87,2018,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,88,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,89,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,90,2010,1,Citizens United v. Federal Election Commission,2009-012,matched,,"th the justices' usual decorum to openly dissent. He shook his head no and mouthed the words ""not true."" The majority opinion in the case, Citizens United v. the Federal Election Commission, specifically disavowed a verdict on the question of foreign companies' political spending. ""We need no",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+NYT,91,2018,1,Students for Fair Admissions v. President and Fellows of Harvard College,2022-009,matched,,"ties,"" they said the school must continue to consider race. The Harvard case, which was brought by an anti-affirmative-action group called Students for Fair Admissions, is seen as a test of whether a decades-long effort by conservative politicians and advocates to roll back affirmative action policies will",TC,[decided_after_article] ,STUDENTS FOR FAIR ADMISSIONS INC. v. PRESIDENT & FELLOWS OF HARVARD COLLEGE,2022,machine_confirmed,1,0,1
+NYT,92,2019,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,93,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,94,2024,1,Roe v. Wade,1972-048,matched,,"+ ratings from SBA Pro-Life America. Ms. Luna and Ms. Salazar both won their seats in 2022, after the Supreme Court had already overturned Roe v. Wade. But with Republicans in control of the House, they now have complicated voting records to defend, and the Florida court's rulings will put thos",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,94,2024,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,discussed but not named,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+NYT,95,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,96,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,97,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,98,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,99,2016,0,,,no_cases_mentioned,,,TC,,,,,,,0
+NYT,100,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,101,2023,1,Moore v. Harper,2022-026,matched,,"rs have over drawing congressional districts. However, justices hinted this week that they might duck making a ruling on the case, known as Moore v. Harper. Even without a major Supreme Court decision, just seven states have laws that forbid mid-decade congressional districting, leaving the others to",TC,,MOORE v. HARPER,2022,machine_confirmed,1,0,1
+NYT,102,2013,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,103,2019,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,104,2014,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,105,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,106,2017,1,McCarthan v. Collins,,,,"o defend its new position on the merits in this court."" Nine federal appeals courts allow the challenges, while two do not. The new case, McCarthan v. Collins, No. 17-85, started in 2003, when Mr. McCarthan pleaded guilty to a federal gun charge. That conviction would ordinarily have subjected him",TC,,,,machine_confirmed,1,0,1
+NYT,107,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,108,2024,1,Roe v. Wade,1972-048,matched,,"o pulled her eighth-grade son out of school to attend a rally for Mr. Trump last month in Coralville, Iowa. Referring to the overturning of Roe v. Wade, she said: ""I feel like the policies set for us now seem to be working."" Ms. Sweeting described herself as an evangelical but does not att",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,109,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,110,2020,1,Trump v. Vance,2019-045,matched,,"prosecutor. ""In our judicial system, 'the public has a right to every man's evidence,' "" Chief Justice John Roberts wrote for the court in Trump v. Vance. ""Since the earliest days of the Republic, 'every man' has included the president of the United States."" The case concerned a subpoena for",TC,,TRUMP v. VANCE,2019,machine,0,0,1
+NYT,110,2020,2,"TRUMP v. MAZARS USA, LLP",2019-074,matched,scotus,,TC,,"TRUMP v. MAZARS USA, LLP",2019,human,1,0,1
+NYT,111,2020,1,,,,,,TC,RNC v DNC (2020) per curiam,,,human,1,0,1
+NYT,112,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,113,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,114,2024,1,Roe v. Wade,1972-048,matched,,"become a political nightmare for Republicans, who have suffered a string of defeats on the issue in the two years since the overturning of Roe v. Wade. Former President Donald J. Trump had distanced himself from the anti-abortion movement, and said in the wake of the Alabama court ruling that he would ""strongly support the",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,115,2014,1,Anthony List v. Driehaus,2013-060,matched,,"efending the law. ""I told them to go at it hard,"" Mr. DeWine said, adding that the two sets of lawyers have not been in contact. The case, Susan B. Anthony List v. Driehaus, No. 13-193, will be argued next month. It was brought by an anti-abortion group that had sought to put up a billboard attacking Steven Dri",TC,,SUSAN B. ANTHONY LIST v. DRIEHAUS,2013,machine_confirmed,1,0,1
+NYT,115,2014,2,"NATIONAL FEDERATION OF INDEPENDENT BUSINESS, et al., PETITIONERS v. KATHLEEN SEBELIUS, SECRETARY OF HEALTH AND HUMAN SERVICES, et al.",2011-077,matched,scotus,,TC,not mentioned by name,"NATIONAL FEDERATION OF INDEPENDENT BUSINESS, et al., PETITIONERS v. KATHLEEN SEBELIUS, SECRETARY OF HEALTH AND HUMAN SERVICES, et al.",2011,human,1,0,1
+NYT,115,2014,3,"UNITED STATES, PETITIONER v. XAVIER ALVAREZ",2011-076,matched,scotus,,TC,,"UNITED STATES, PETITIONER v. XAVIER ALVAREZ",2011,human,1,0,1
+NYT,116,2013,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,117,2022,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,118,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,119,2023,1,Miranda v. Arizona,1965-122,matched,,"the lawyer for Mr. Mohammed's nephew, Ammar al-Baluchi, described Mr. Pellegrino's account as a double violation of a prisoner's right to a Miranda warning, the right against self-incrimination and right to a lawyer that every U.S. criminal suspect is constitutionally entitled to hear.",TC,,MIRANDA v. ARIZONA,1965,machine_confirmed,1,0,1
+NYT,119,2023,2,"SHAFIQ RASUL, et al. v. GEORGE W. BUSH, PRESIDENT OF THE UNITED STATES, et al.",2003-085,matched,scotus,,TC,name not mentioned but case discussed,"SHAFIQ RASUL, et al. v. GEORGE W. BUSH, PRESIDENT OF THE UNITED STATES, et al.",2003,human,1,0,1
+NYT,120,2017,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,121,2014,1,Burwell v. Hobby Lobby Stores,2013-070,matched,,"Sonia Sotomayor, Ruth Bader Ginsburg and Elena Kagan. The order, Justice Sotomayor wrote, was at odds with the 5-to-4 decision on Monday in Burwell v. Hobby Lobby Stores, which involved for-profit corporations. ""Those who are bound by our decisions usually believe they can take us at our word,"" Justice Soto",TC,,BURWELL v. HOBBY LOBBY STORES,2013,machine_confirmed,1,0,1
+NYT,121,2014,2,wheaton v. Burrell,,,,,TC,it's about the case but case name never given,,,human,0,0,1
+NYT,122,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,123,2022,1,Roe v. Wade,1972-048,matched,,"temic racism is built into every facet of our society, including sexual and reproductive health. In 1973 the U.S. Supreme Court decision in Roe v. Wade affirmed the constitutional right to abortion, barring states from banning abortion before the point of fetal viability. But too many state",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,123,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,"it's about Hobbs, but name never given",DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+NYT,124,2024,1,TRUMP v. ANDERSON,2023-023,matched,scotus,,TC,it's the subject of the story but not named,TRUMP v. ANDERSON,2023,human,0,0,1
+NYT,125,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,126,2010,1,Citizens United v. Federal Election Commission,2009-012,matched,,"said, ""I step away for a couple of years and there's no telling what's going to happen."" Justice O'Connor criticized the recent decision, Citizens United v. Federal Election Commission, only obliquely, reminding the audience that she had been among the authors of McConnell v. Federal Election Commission, the 2003 decision",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+NYT,126,2010,2,"MITCH MCCONNELL, UNITED STATES SENATOR, et al. v. FEDERAL ELECTION COMMISSION, et al.",2003-006,matched,scotus,,TC,,"MITCH MCCONNELL, UNITED STATES SENATOR, et al. v. FEDERAL ELECTION COMMISSION, et al.",2003,human,1,0,1
+NYT,126,2010,3,"HUGH M. CAPERTON, et al. v. A. T. MASSEY COAL COMPANY, INC., et al.",2008-064,matched,scotus,,TC,,"HUGH M. CAPERTON, et al. v. A. T. MASSEY COAL COMPANY, INC., et al.",2008,human,1,0,1
+NYT,127,2014,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,128,2022,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,129,2020,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,130,2023,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,131,2023,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,132,2023,1,Roe v. Wade,1972-048,matched,,"d warnings about the effects of climate change growing more dire, two issues that have become important to young voters. The overturning of Roe v. Wade was the clincher. It's no wonder that younger voters are so frustrated and so thirsty for change, and they spare no one in pursuing it. W",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,133,2012,1,Roe v. Wade,1972-048,matched,,", they would move to take away a fundamental right that American women have had for nearly 40 years. Mr. Romney has called for overturning Roe v. Wade, the 1973 Supreme Court ruling that recognized a woman's constitutional right to make her own childbearing decisions and to legalized abort",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,134,2013,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,135,2024,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,136,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,137,2014,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,138,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,139,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,140,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,141,2016,1,DIRKS v. SECURITIES AND EXCHANGE COMMISSION,1982-152,matched,scotus,,TC,,DIRKS v. SECURITIES AND EXCHANGE COMMISSION,1982,human,1,0,1
+NYT,142,2008,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,143,2025,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,144,2021,1,"TRUMP v. MAZARS USA, LLP",2019-074,matched,scotus,,TC,,"TRUMP v. MAZARS USA, LLP",2019,human,1,0,1
+NYT,145,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,146,2015,1,Shelby County v. Holder,2012-073,matched,,"as opposed to the redrawing of districts, was uncommon before the Supreme Court blocked the federal preapproval requirement in the case of Shelby County v. Holder; questionable changes were usually halted before they could take effect. Now, though, courts and civil rights groups have been forced to ta",TC,,SHELBY COUNTY v. HOLDER,2012,machine_confirmed,1,0,1
+NYT,147,2025,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,148,2013,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,149,2011,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,150,2020,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,151,2021,1,Doe v. Reed,2009-081,matched,,"finance decision in 2010, the court upheld the disclosure requirements before it by an 8-to-1 vote. In a second 8-to-1 decision that year, Doe v. Reed, the court ruled that people who sign petitions to put referendums on state ballots do not have a general right under the First Amendment t",TC,,"JOHN DOE #1, et al. v. SAM REED, WASHINGTON SECRETARY OF STATE, et al.",2009,machine_confirmed,1,0,1
+NYT,151,2021,2,AMERICANS FOR PROSPERITY FOUNDATION v. BONTA,2020-056,matched,scotus,,TC,,AMERICANS FOR PROSPERITY FOUNDATION v. BONTA,2020,human,1,0,1
+NYT,152,2025,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,153,2021,1,Dred Scott v. Sandford,,pre_1946,,"egregationist code of Jim Crow. Among them is a bust of Chief Justice Taney, who as the leader of the Supreme Court delivered the landmark Dred Scott v. Sandford decision denying the rights of citizenship to people of African descent. The legislation calls for Taney's bust to be replaced with one of",TC,,,,machine_confirmed,1,0,1
+NYT,154,2013,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,155,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,156,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,157,2018,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,158,2017,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,159,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,160,2014,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,161,2022,1,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,discussed but not named,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,0,0,1
+NYT,162,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,163,2022,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,164,2013,1,"DARRYL SINKFIELD, et al. v. PEGGY C. KELLEY, et al.",2000-004,matched,scotus,,TC,not named but discussed.,"DARRYL SINKFIELD, et al. v. PEGGY C. KELLEY, et al.",2000,human,0,0,1
+NYT,165,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,166,2024,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,167,2020,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,168,2019,1,CALIFORNIA v. TEXAS,2020-018,matched,scotus,,TC,discussed but not named,CALIFORNIA v. TEXAS,2020,human,1,0,1
+NYT,169,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,170,2009,1,,,,,,TC,mentions a case that was mooted and so not in the SCDB,,,human,0,0,1
+NYT,171,2025,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,172,2020,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,173,2014,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,174,2023,1,HARRINGTON v. PURDUE PHARMA L.P.,2023-022,matched,scotus,,TC,discussed but not named,HARRINGTON v. PURDUE PHARMA L.P.,2023,human,0,0,1
+NYT,175,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,176,2014,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,177,2010,1,Roe v. Wade,1972-048,matched,,"while celebrating the Tea Party for energizing their movement, spent much of their time talking about banning gay marriage and overturning Roe v. Wade. ""God's in charge,"" Gov. Tim Pawlenty of Minnesota told a cheering crowd. Tea Party leaders themselves have found it hard to keep the issue",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,178,2022,1,Roe v. Wade,1972-048,matched,,"es the same doubters for the current round of questioning. Those skeptics grew louder over the weekend, after the Supreme Court overturned Roe v. Wade, when Mr. Biden restated his opposition to expanding the ranks of the high court, the left's preferred solution to the court's current cons",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,179,2024,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,180,2024,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,181,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,182,2024,1,TRUMP v. UNITED STATES,2023-061,matched,scotus,,TC,discussed but not named,TRUMP v. UNITED STATES,2023,human,0,0,1
+NYT,183,2014,1,Moore v. Regan,1980-152,matched,,"its somewhat questionable theory, in the future, courts may well treat Congress's silence as granting permission."" In a 1981 case, Dames & Moore v. Regan, the Supreme Court ruled that Congress had consented to a presidential power to suspend private lawsuits against Iran in order to resolve t",TC,,"DAMES & MOORE v. REGAN, SECRETARY OF TREASURY, et al.",1980,machine_confirmed,1,0,1
+NYT,184,2008,1,BARBARA GRUTTER v. LEE BOLLINGER et al.,2002-078,matched,scotus,,TC,discussed but not named,BARBARA GRUTTER v. LEE BOLLINGER et al.,2002,human,0,0,1
+NYT,185,2012,1,Citizens United v. Federal Election Commission,2009-012,matched,,"all documents -- even my own handwritten notes and e-mails. All this is in jeopardy, though, thanks to the Supreme Court and its infamous Citizens United ruling. In February the court notified the office of Montana's commissioner of political practices, which oversees state campaigns, that un",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+NYT,186,2024,1,Roe v. Wade,1972-048,matched,,"ortion rights. The track record of such measures, which have passed everywhere they have been introduced since the Supreme Court overturned Roe v. Wade in 2022, would seem to bode well for candidates who support them. Yet on a brutal Senate map for Democrats, their candidates in conservati",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine,0,0,1
+NYT,187,2013,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,188,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,189,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,190,2021,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,191,2022,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,192,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,193,2009,1,Atkins v. Virginia,2001-070,matched,,"hat other factors were more important and justified a death sentence. When the Supreme Court banned the execution of retarded offenders in Atkins v. Virginia in 2002, it did not specify how states were to determine retardation. The Ohio Supreme Court later ruled that defendants claiming retardati",TC,,DARYL RENARD ATKINS v. VIRGINIA,2001,machine_confirmed,1,0,1
+NYT,193,2009,2,"DAVID BOBBY, WARDEN v. MICHAEL BIES",2008-061,matched,scotus,,TC,,"DAVID BOBBY, WARDEN v. MICHAEL BIES",2008,human,1,0,1
+NYT,194,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,195,2023,1,Roe v. Wade,1972-048,matched,,"ommunity on edge out of concern that the judge, a Trump appointee who is politically conservative and wrote an article that was critical of Roe v. Wade, could issue an order effectively blocking access to mifepristone across the country. Such a ruling would immediately be appealed, but if i",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+NYT,195,2023,2,FOOD AND DRUG ADMINISTRATION v. ALLIANCE FOR HIPPOCRATIC MEDICINE,2023-049,matched,scotus,,TC,not named,FOOD AND DRUG ADMINISTRATION v. ALLIANCE FOR HIPPOCRATIC MEDICINE,2023,human,1,0,1
+NYT,196,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,197,2009,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,198,2022,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,199,2010,0,,,no_cases_mentioned,,,TC,,,,,,,1
+NYT,200,2015,1,OBERGEFELL v. HODGES,2014-070,matched,scotus,,TC,not named,OBERGEFELL v. HODGES,2014,human,0,0,1
+WaPo,1,2024,0,,,,,,TC,,,,,,,1
+WaPo,2,2024,0,,,,,,TC,,,,,,,1
+WaPo,3,2008,0,,,,,,TC,,,,,,,1
+WaPo,4,2023,0,,,,,,TC,,,,,,,1
+WaPo,5,2016,0,,,,,,TC,,,,,,,1
+WaPo,6,2013,0,,,,,,TC,,,,,,,1
+WaPo,7,2019,0,,,,,,TC,,,,,,,1
+WaPo,8,2009,0,,,,,,TC,,,,,,,1
+WaPo,9,2020,0,,,,,,TC,,,,,,,1
+WaPo,10,2019,0,,,,,,TC,,,,,,,1
+WaPo,11,2019,1,DEPARTMENT OF COMMERCE v. NEW YORK,2018-068,matched,scotus,,TC,not named,DEPARTMENT OF COMMERCE v. NEW YORK,2018,human,1,0,1
+WaPo,12,2018,0,,,,,,TC,,,,,,,1
+WaPo,13,2017,0,,,,,,TC,,,,,,,1
+WaPo,14,2023,1,OHIO v. ENVIRONMENTAL PROTECTION AGENCY,2023-034,matched,scotus,,TC,not named,OHIO v. ENVIRONMENTAL PROTECTION AGENCY,2023,human,1,0,1
+WaPo,15,2024,1,Chevron U.S.A. v. Natural Resources Defense Council,1983-134,matched,,"and Exchange Commission uses to handle securities fraud cases. The court has not yet ruled on a challenge to the legal precedent known as Chevron deference, which holds that courts defer to federal agencies on reasonable interpretations of ambiguous statutes. In May, the Supreme Court",TC,,"CHEVRON U. S. A. INC. v. NATURAL RESOURCES DEFENSE COUNCIL, INC., et al.",1983,machine_confirmed,1,0,1
+WaPo,15,2024,2,LOPER BRIGHT ENTERPRISES v. RAIMONDO,2023-015,matched,scotus,,TC,not named,LOPER BRIGHT ENTERPRISES v. RAIMONDO,2023,human,1,0,1
+WaPo,16,2008,0,,,,,,TC,,,,,,,1
+WaPo,17,2008,0,,,,,,TC,,,,,,,1
+WaPo,18,2019,0,,,,,,TC,,,,,,,1
+WaPo,19,2023,1,Brown v. Board of Education,,ambiguous,,"ople via the 14th Amendment, which she said was enacted in a race-conscious way to promote equality. In the years following the decision in Brown v. Board of Education, the landmark case that led to the desegregation of public schools, the court had gone on to permit a limited consideration of race in coll",TC,machine alternates: 1954-085; 1953-069; 1952-015; 1952-001 ,,,machine_confirmed,1,0,1
+WaPo,19,2023,2,STUDENTS FOR FAIR ADMISSIONS INC. v. PRESIDENT & FELLOWS OF HARVARD COLLEGE,2022-009,matched,scotus,,TC,,STUDENTS FOR FAIR ADMISSIONS INC. v. PRESIDENT & FELLOWS OF HARVARD COLLEGE,2022,human,1,0,1
+WaPo,20,2016,1,JOHNSON v. UNITED STATES,2014-016,matched,scotus,,TC,,JOHNSON v. UNITED STATES,2014,human,1,0,1
+WaPo,21,2018,1,,2019-017,matched,scotus,"It filed that request with the Supreme Court last week, but the justices have not acted upon it yet. The case is Regents of the University of California v. Department of Homeland Security. robert.barnes@washpost.com",TC,,DEPARTMENT OF HOMELAND SECURITY v. REGENTS OF THE UNIVERSITY OF CALIFORNIA,2019,human,1,0,1
+WaPo,22,2022,0,,,,,,TC,,,,,,,1
+WaPo,23,2017,0,,,,,,TC,,,,,,,1
+WaPo,24,2017,1,EPIC SYSTEMS CORP. v. LEWIS,2017-002,matched,scotus,,TC,,EPIC SYSTEMS CORP. v. LEWIS,2017,human,1,0,1
+WaPo,24,2017,2,NATIONAL ASSOCIATION OF MANUFACTURERS v. DEPARTMENT OF DEFENSE,2017-009,matched,scotus,,TC,,NATIONAL ASSOCIATION OF MANUFACTURERS v. DEPARTMENT OF DEFENSE,2017,human,1,0,1
+WaPo,24,2017,3,,,,,,TC,,,,human,0,0,1
+WaPo,24,2017,4,SANDOZ INC. v. AMGEN INC.,2016-074,matched,scotus,,TC,,SANDOZ INC. v. AMGEN INC.,2016,human,0,0,1
+WaPo,24,2017,5,KOKESH v. SEC,2016-066,matched,scotus,,TC,,KOKESH v. SEC,2016,human,1,0,1
+WaPo,25,2024,0,,,,,,TC,,,,,,,1
+WaPo,26,2021,0,,,,,,TC,,,,,,,1
+WaPo,27,2025,0,,,,,,TC,,,,,,,1
+WaPo,28,2017,0,,,,,,TC,,,,,,,1
+WaPo,29,2017,0,,,,,,TC,,,,,,,1
+WaPo,30,2013,1,UNITED STATES v. WINDSOR,2012-079,matched,scotus,,TC,,UNITED STATES v. WINDSOR,2012,human,1,0,1
+WaPo,30,2013,2,OBERGEFELL v. HODGES,2014-070,matched,scotus,,TC,,OBERGEFELL v. HODGES,2014,human,0,0,1
+WaPo,31,2020,0,,,,,,TC,,,,,,,1
+WaPo,32,2013,1,Roe v. Wade,1972-048,matched,,"a court challenge remains in question, this bill is nevertheless a legitimate attempt by a state legislature to discover the boundaries of Roe v. Wade,"" Dalrymple said in a statement at the time. The injunction by Hovland was issued in response to a request from the Center for Reproductiv",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine,0,0,1
+WaPo,33,2009,1,Brady v. Maryland,1962-096,matched,,"nocence and could just as well establish his guilt. The court said its decision followed the principles in another Supreme Court precedent, Brady v. Maryland, which established the defense's right to exculpatory evidence at trial. A brief on Osborne's behalf filed by the American Civil Liberties",TC,,BRADY v. MARYLAND,1962,machine_confirmed,0,0,1
+WaPo,33,2009,2,"DISTRICT ATTORNEY'S OFFICE FOR THE THIRD JUDICIAL DISTRICT, et al. v. WILLIAM G. OSBORNE",2008-071,matched,scotus,,TC,,"DISTRICT ATTORNEY'S OFFICE FOR THE THIRD JUDICIAL DISTRICT, et al. v. WILLIAM G. OSBORNE",2008,human,1,0,1
+WaPo,34,2019,1,barr v. roane,,,,,TC,,,,human,0,0,1
+WaPo,35,2016,0,,,,,,TC,,,,,,,1
+WaPo,36,2009,0,,,,,,TC,,,,,,,1
+WaPo,37,2021,1,Van Buren v. United States,2020-019,matched,,sion of the U.S. Court of Appeals for the 11th Circuit that upheld Van Buren's conviction and sentence of 18 months in prison. The case is Van Buren v. United States . robert.barnes@washpost.com,TC,,VAN BUREN v. UNITED STATES,2020,machine_confirmed,1,0,1
+WaPo,38,2024,0,,,,,,TC,,,,,,,1
+WaPo,39,2025,1,Roe v. Wade,1972-048,matched,,not deeply rooted in American history. She says that the Supreme Court's 1973 decision to establish a constitutional right to abortion in Roe v. Wade went against the will of many Americans and set in motion five decades of conflict over an issue that should have been rightly decided by v,TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,39,2025,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,40,2020,1,Roe v. Wade,1972-048,matched,,"firm Trump's nominee, who had not yet been named. Voters hold more lopsided views on the court's ruling in the 1973 landmark abortion case Roe v. Wade , with 62 percent saying the Supreme Court should uphold the decision that guarantees a woman's right to abortion, while 24 percent say it",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,41,2012,1,Bush v. Gore,2000-009,matched,,"n from federal judges who seek to ""micromanage"" elections. On the other, President Obama's reelection committee has invoked the lessons of Bush v. Gore to counter that Ohio is attempting to favor one group of voters above all others. And now, in a case with legal and political ramification",TC,,"GEORGE W. BUSH AND RICHARD CHENEY v. ALBERT GORE, JR., et al.",2000,machine_confirmed,1,0,1
+WaPo,42,2010,0,,,,,,TC,,,,,,,1
+WaPo,43,2014,0,,,,,,TC,,,,,,,1
+WaPo,44,2021,1,Planned Parenthood v. Casey,1991-117,matched,,"rical pattern of a president's party getting pummeled in midterm elections. ""I think we'll probably see a lot of him,"" said Sen. Robert P. Casey Jr. (D-Pa.), a friend of Biden's. Virginia and New Jersey, which hold their gubernatorial elections in off-years, are often seen as bellwe",TC,,"PLANNED PARENTHOOD OF SOUTHEASTERN PENNSYLVANIA, et al. v. ROBERT P. CASEY, et al., ETC.",1991,machine_confirmed,1,0,1
+WaPo,45,2021,0,,,,,,TC,,,,,,,1
+WaPo,46,2022,1,Roe v. Wade,1972-048,matched,,"Other expected 2024 candidates fear strategy may hurt GOP's chances In the wake of the Supreme Court's decision overturning Roe v. Wade , former vice president Mike Pence says abortion should be banned nationwide and is planning behind the scenes to focus on the issue in the",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,47,2022,0,,,,,,TC,,,,,,,1
+WaPo,48,2024,0,,,,,,TC,,,,,,,1
+WaPo,49,2009,1,Hamdan v. Rumsfeld,2005-086,matched,,"the capital of Diyala province. He has also written friend-of-the-court briefs in Supreme Court cases on administration policies, including Hamdan v. Rumsfeld, which struck down the Bush administration's military commissions for trying detainees at Guantanamo. Carter also worked on Vets for Obama",TC,,"SALIM AHMED HAMDAN v. DONALD H. RUMSFELD, SECRETARY OF DEFENSE, et al.",2005,machine_confirmed,1,0,1
+WaPo,50,2019,1,Roe v. Wade,1972-048,matched,,"that would automatically ban abortions, except when birth threatens a mother's life, in the event that the Supreme Court ever overturns its Roe v. Wade decision. Gov. Kathleen Blanco, also a Democrat, signed it into law, ensuring Louisiana would be among the first states to outlaw abortion",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,51,2023,0,,,,,,TC,,,,,,,1
+WaPo,52,2008,0,,,,,,TC,,,,,,,1
+WaPo,53,2023,0,,,,,,TC,,,,,,,1
+WaPo,54,2024,0,,,,,,TC,,,,,,,1
+WaPo,55,2014,1,United v. Federal Election Commission,2009-012,matched,,corporations. The challenge by the Iowa Right to Life Committee said the ban could not be reconciled with the court's decision inCitizens United v. Federal Election Commission. That 2010 ruling said corporations and unions had a free-speech right to unlimited spending on elections. But that decision did not touch on di,TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+WaPo,55,2014,2,MCCUTCHEON v. FEC,2013-033,matched,scotus,,TC,,MCCUTCHEON v. FEC,2013,human,1,0,1
+WaPo,56,2021,0,,,,,,TC,,,,,,,1
+WaPo,57,2024,0,,,,,,TC,,,,,,,1
+WaPo,58,2018,1,Plessy v. Ferguson,,,,"of when long-standing precedent should be overturned. One example that surfaced in the discussions with senators, Republicans said, is the Plessy v. Ferguson decision in 1896 declaring racial segregation constitutional - a ruling that was overturned by the landmark Brown v. Board of Education dec",TC,,,,machine,0,0,1
+WaPo,59,2008,0,,,,,,TC,,,,,,,1
+WaPo,60,2025,1,Roe v. Wade,1972-048,matched,,"ative wing of the Republican Party has notched wins it spent decades pursuing - most notably, the 2022 Supreme Court ruling that overturned Roe v. Wade . In Trump's second term, this wing's impact has been less obvious. In his first term, Trump credited the religious right with winning th",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,61,2008,0,,,,,,TC,,,,,,,1
+WaPo,62,2010,0,,,,,,TC,,,,,,,1
+WaPo,63,2015,0,,,,,,TC,,,,,,,1
+WaPo,64,2014,0,,,,,,TC,,,,,,,1
+WaPo,65,2012,0,,,no_cases_mentioned,,,TC,,,,,,,1
+WaPo,66,2024,0,,,,,,TC,,,,,,,1
+WaPo,67,2023,1,Roe v. Wade's,1972-048,matched,,"o other states for care - including a 10-year-old rape victim whose case caused a national uproar. Since the U.S. Supreme Court overturned Roe v. Wade's federal abortion standard in June 2022, voters have sided with abortion rights advocates in six other states, even in conservative Kansas a",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,67,2023,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,68,2024,1,Roe v. Wade,1972-048,matched,,"their ballots this fall, including in presidential battleground states such as Arizona and Florida. Since the U.S. Supreme Court overturned Roe v. Wade in 2022, every ballot measure that has sought to preserve or expand abortion access has passed in red and blue states alike. Measures that",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,68,2024,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,69,2023,1,GARLAND v. CARGILL,2023-039,matched,scotus,,TC,,GARLAND v. CARGILL,2023,human,1,0,1
+WaPo,70,2013,0,,,,,,TC,,,,,,,1
+WaPo,71,2010,0,,,,,,TC,,,,,,,1
+WaPo,72,2022,1,Roe v. Wade,1972-048,matched,,"Uvalde, Tex., last month and the leak of a Supreme Court draft opinion showing the possible imminent reversal of the 1973 court decision in Roe v. Wade that legalized abortion across the country. ""We're hearing a lot about Roe on the doors, we're hearing a lot about abortion on the doors.",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine,0,0,1
+WaPo,73,2024,0,,,,,,TC,,,,,,,1
+WaPo,74,2012,1,Citizens United v. Federal Election Commission,2009-012,matched,,"f 130 ""Occupy the Courts!"" demonstrations scheduled nationwide. Move to Amend, the coalition that organized the rallies, says the ruling - Citizens United v. Federal Election Commission - allows corporations to leverage elections with money. And that, it says, takes away from the democratic process - and the right of the pe",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+WaPo,75,2017,0,,,,,,TC,,,,,,,1
+WaPo,76,2021,0,,,,,,TC,,,,,,,1
+WaPo,77,2016,0,,,,,,TC,,,,,,,1
+WaPo,78,2018,0,,,,,,TC,,,,,,,1
+WaPo,79,2015,0,,,,,,TC,,,,,,,1
+WaPo,80,2018,1,Clinton v. Jones,1996-059,matched,,"a sitting president, he is immune from the claims in the foundation and Zervos cases. He maintains that the 1997 Supreme Court decision in Clinton v. Jones - which said that presidents do not have immunity from civil litigation - does not apply in state courts. david.fahrenthold@washpost.com",TC,,WILLIAM JEFFERSON CLINTON v. PAULA CORBIN JONES,1996,machine_confirmed,1,0,1
+WaPo,81,2018,0,,,,,,TC,,,,,,,1
+WaPo,82,2020,0,,,,,,TC,,,,,,,1
+WaPo,83,2013,0,,,,,,TC,,,,,,,1
+WaPo,84,2018,0,,,,,,TC,,,,,,,1
+WaPo,85,2012,0,,,,,,TC,,,,,,,1
+WaPo,86,2015,0,,,,,,TC,,,,,,,1
+WaPo,87,2012,0,,,,,,TC,,,,,,,1
+WaPo,88,2020,1,McGirt v. Oklahoma and Sharp,2019-048,matched,,"d, ""reflects the better aspects of what is otherwise an incredibly fraught and negative history for tribes in this country."" The cases are McGirt v. Oklahoma and Sharp v. Murphy. ann.marimow@washpost.com Robert Barnes contributed to this report.",TC,,MCGIRT v. OKLAHOMA,2019,machine_confirmed,1,0,1
+WaPo,89,2020,1,Roe v. Wade,1972-048,matched,,"essary. Paxton's declaration opened a new battle in an old and long war over abortion rights in the Lone Star State that dates to 1970 and Roe v. Wade , which was filed in Dallas County. The fight to restrict abortion in Texas has accelerated in recent years under the Republican-contr",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,90,2017,0,,,,,,TC,,,,,,,1
+WaPo,91,2024,1,Roe v. Wade,1972-048,matched,,"n-one interview with the network since being sworn in as vice president and gave the CNN anchor the first vice-presidential interview after Roe v. Wade was overturned in 2022. In the latter interview, Harris made news when she said that she never believed Trump's Supreme Court justices woul",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,91,2024,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,92,2022,1,Roe v. Wade,1972-048,matched,,"The vice president has actively defended access after Roe was overturned Two weeks after the Supreme Court overturned Roe v. Wade , Florida's Fentrice Driskell joined other state legislators at the White House to discuss threats to abortion access with Vice President H",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine,0,0,1
+WaPo,92,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,93,2020,1,KELLY v. UNITED STATES,2019-036,matched,scotus,,TC,,KELLY v. UNITED STATES,2019,human,1,0,1
+WaPo,94,2015,0,,,,,,TC,,,,,,,1
+WaPo,95,2023,1,Dobbs v. Jackson Women's Health Organization,2021-019,matched,,"ense bill represents the first effort at imposing the equivalent of federal policy. In almost every test case since the court's decision in Dobbs v. Jackson Women's Health Organization , voters have shown their support for protecting a woman's right to choose, including in last year's remarkable ballot measure in Kansas. T",TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,machine_confirmed,1,0,1
+WaPo,96,2025,0,,,,,,TC,,,,,,,1
+WaPo,97,2019,0,,,,,,TC,,,,,,,1
+WaPo,98,2019,0,,,,,,TC,,,,,,,1
+WaPo,99,2018,0,,,,,,TC,,,,,,,1
+WaPo,100,2016,0,,,,,,TC,,,,,,,1
+WaPo,101,2021,1,Roe v. Wade,1972-048,matched,,"aw would benefit everyone."" Novel legal strategy Federal judges have blocked six-week abortion bans in other states, citing the landmark Roe v. Wade decision that guarantees a woman's right to terminate a pregnancy before viability, typically between 22 and 24 weeks. But the structure o",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,101,2021,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,102,2011,0,,,,,,TC,,,,,,,1
+WaPo,103,2013,1,SHELBY COUNTY v. HOLDER,2012-073,matched,scotus,,TC,,SHELBY COUNTY v. HOLDER,2012,human,1,0,1
+WaPo,104,2018,0,,,,,,TC,,,,,,,1
+WaPo,105,2020,1,Little Sisters of the Poor v. Pennsylvania and Trump,2019-060,matched,,"ired under the Religious Freedom Restoration Act. ""I would bring the Little Sisters' legal odyssey to an end,"" Alito wrote. The cases are Little Sisters of the Poor v. Pennsylvania and Trump v. Pennsylvania . robert.barnes@washpost.com Ann E. Marimow contributed to this report.",TC,,LITTLE SISTERS OF THE POOR SAINTS PETER AND PAUL HOME v. PENNSYLVANIA,2019,machine_confirmed,1,0,1
+WaPo,106,2008,0,,,,,,TC,,,,,,,1
+WaPo,107,2020,0,,,,,,TC,,,,,,,1
+WaPo,108,2025,1,"TRUMP, PRESIDENT OF THE UNITED STATES v. CASA, INC.",2024-065,matched,scotus,,TC,,"TRUMP, PRESIDENT OF THE UNITED STATES v. CASA, INC.",2024,human,1,0,1
+WaPo,109,2011,1,DISTRICT OF COLUMBIA v. HELLER,2007-071,matched,scotus,,TC,,DISTRICT OF COLUMBIA v. HELLER,2007,human,1,0,1
+WaPo,110,2020,0,,,,,,TC,,,,,,,1
+WaPo,111,2008,0,,,,,,TC,,,,,,,1
+WaPo,112,2019,1,Gideon v. Wainwright,1962-058,matched,,"were already indications that a leadership challenge was underway inside Likud. Speaking at a diplomatic conference, former Likud minister Gideon Sa'ar said holding elections for a new party leader, especially if the country were forced into a third election, was 'the right and necess",TC,,"GIDEON v. WAINWRIGHT, CORRECTIONS DIRECTOR",1962,machine,0,0,1
+WaPo,113,2022,1,Bush v. Gore,2000-009,matched,,"limited rulings built on compromise. He highlighted the occasional surprise. ""The court's decision in the 2000 presidential election case, Bush v. Gore , is often referred to as an example of its favoritism of conservative causes,"" Breyer said last spring in a speech at Harvard that was the",TC,,"GEORGE W. BUSH AND RICHARD CHENEY v. ALBERT GORE, JR., et al.",2000,machine_confirmed,1,0,1
+WaPo,113,2022,2,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972-048,matched,scotus,,TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,human,1,0,1
+WaPo,114,2024,0,,,,,,TC,,,,,,,1
+WaPo,115,2017,0,,,,,,TC,,,,,,,1
+WaPo,116,2023,0,,,,,,TC,,,,,,,1
+WaPo,117,2017,1,Little Sisters of the Poor Saints Peter and Paul Home v. Pennsylvania,2019-060,matched,,"t to the 5th Circuit. But the lack of clarity from the Trump administration is dismaying to several religious organizations, including the Little Sisters of the Poor, a group of nuns that fought the mandate for several years but expected an immediate reprieve under the Republican president. T",TC,[decided_after_article] ,LITTLE SISTERS OF THE POOR SAINTS PETER AND PAUL HOME v. PENNSYLVANIA,2019,machine_confirmed,1,0,1
+WaPo,118,2012,1,Roe v. Wade,1972-048,matched,,"asounds before obtaining abortions. Also, Romney has said he would end federal support for Planned Parenthood and favors the overturning of Roe v. Wade, the Supreme Court decision that legalized abortion nationally in 1973. ""We're not on the side of a party,"" she said. ""We're on the side o",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,119,2025,1,BARNES v. FELIX,2024-032,matched,scotus,,TC,,BARNES v. FELIX,2024,human,1,0,1
+WaPo,120,2020,1,Brown v. Board of Education Supreme Court,,ambiguous,,"schools, driven by people looking to profit from public education. She also says advocacy for these policies is a form of resistance to the Brown v. Board of Education Supreme Court decision. ""These schemes are often viewed as new and innovative, but when you look at the history of these schemes - and I use the word 's",TC,machine alternates: 1954-085; 1953-069; 1952-015; 1952-001 ,,,machine_confirmed,1,0,1
+WaPo,121,2013,0,,,,,,TC,,,,,,,1
+WaPo,122,2025,0,,,,,,TC,,,,,,,1
+WaPo,123,2014,1,United States v. Windsor,2012-079,matched,,"g against Kentucky's ban represents the 23rd consecutive ruling in favor of same-sex marriage since the Supreme Court's decision in U.S. v. Windsor striking down a key part of the Defense of Marriage Act, according to a list maintained by Freedom to Marry, a group that advocates for sam",TC,,UNITED STATES v. WINDSOR,2012,machine_confirmed,1,0,1
+WaPo,124,2022,1,Roe v. Wade,1972-048,matched,,"te a 17-page memo in which he advised the attorneys representing the Reagan administration on how best to ""make clear that we disagree with Roe v. Wade ."" Six months later, Alito applied for a more senior job in the Justice Department. In a cover letter to the attorney general, he wrote th",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,124,2022,2,"PLANNED PARENTHOOD OF SOUTHEASTERN PENNSYLVANIA, et al. v. ROBERT P. CASEY, et al., ETC.",1991-117,matched,scotus,,TC,,"PLANNED PARENTHOOD OF SOUTHEASTERN PENNSYLVANIA, et al. v. ROBERT P. CASEY, et al., ETC.",1991,human,1,0,1
+WaPo,124,2022,3,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,125,2011,0,,,,,,TC,,,,,,,1
+WaPo,126,2023,0,,,,,,TC,,,,,,,1
+WaPo,127,2020,0,,,,,,TC,,,,,,,1
+WaPo,128,2025,0,,,,,,TC,,,,,,,1
+WaPo,129,2023,0,,,,,,TC,,,,,,,1
+WaPo,130,2012,1,UNITED STATES v. WINDSOR,2012-079,matched,scotus,,TC,,UNITED STATES v. WINDSOR,2012,human,1,0,1
+WaPo,131,2013,1,McConnell v. Federal Election Commission,2003-006,matched,,"s the third such threat to change the rules on a partisan vote in the past 21/2 years, with previous standoffs ending in a public deal with McConnell. No such embrace of the two leaders came this time, and McCain and Schumer said it was the closest the Senate has come to such a rule chang",TC,,"MITCH MCCONNELL, UNITED STATES SENATOR, et al. v. FEDERAL ELECTION COMMISSION, et al.",2003,machine_confirmed,1,0,1
+WaPo,132,2022,1,Roe v. Wade,1972-048,matched,,"opponents have referred to the lawsuits it encourages as ""vigilante litigation."" Critics say the Texas law aims to bypass the precedent of Roe v. Wade , which established the right to abortion nationwide, by handing enforcement over to citizens - a tactic that states could use on any numbe",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,132,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,133,2014,0,,,,,,TC,,,,,,,1
+WaPo,134,2020,1,DEPARTMENT OF HOMELAND SECURITY v. REGENTS OF THE UNIVERSITY OF CALIFORNIA,2019-017,matched,scotus,,TC,,DEPARTMENT OF HOMELAND SECURITY v. REGENTS OF THE UNIVERSITY OF CALIFORNIA,2019,human,1,0,1
+WaPo,134,2020,2,BOSTON METALS CO. v. THE WINDING GULF et al.,1954-074,matched,scotus,,TC,,BOSTON METALS CO. v. THE WINDING GULF et al.,1954,human,1,0,1
+WaPo,135,2021,0,,,,,,TC,,,,,,,1
+WaPo,136,2020,1,TRUMP v. UNITED STATES,2023-061,matched,scotus,,TC,,TRUMP v. UNITED STATES,2023,human,1,0,1
+WaPo,137,2024,0,,,,,,TC,,,,,,,1
+WaPo,138,2025,0,,,,,,TC,,,,,,,1
+WaPo,139,2019,0,,,,,,TC,,,,,,,1
+WaPo,140,2023,1,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,141,2023,0,,,,,,TC,,,,,,,1
+WaPo,142,2025,0,,,,,,TC,,,,,,,1
+WaPo,143,2021,1,Nixon v. Administrator of General Services,1976-176,matched,,"use provide precedent for release of presidential records when requested by Congress or government agencies. In 1977, the Supreme Court in Nixon v. Administrator of General Services rejected Nixon's privilege claims about White House tapes and documents, embracing the idea that executive privilege ""is not for the benefi",TC,,NIXON v. ADMINISTRATOR OF GENERAL SERVICES et al.,1976,machine_confirmed,1,0,1
+WaPo,144,2023,0,,,,,,TC,,,,,,,1
+WaPo,145,2020,0,,,,,,TC,,,,,,,1
+WaPo,146,2009,0,,,,,,TC,,,,,,,1
+WaPo,147,2024,1,Stone v. Graham,1980-005,matched,,"imately struck down the Kentucky law: There was no secular purpose to post the Ten Commandments in classrooms, the court stated in its 1980 Stone v. Graham decision. Forty-four years later, Long and others with ties to the Supreme Court case said seeing Louisiana enact a nearly identical law i",TC,,"STONE et al. v. GRAHAM, SUPERINTENDENT OF PUBLIC INSTRUCTION OF KENTUCKY",1980,machine_confirmed,1,0,1
+WaPo,147,2024,2,KENNEDY v. BREMERTON SCHOOL DISTRICT,2021-061,matched,scotus,,TC,,KENNEDY v. BREMERTON SCHOOL DISTRICT,2021,human,1,0,1
+WaPo,147,2024,3,"LEMON et al. v. KURTZMAN, SUPERINTENDENT OF PUBLIC INSTRUCTION OF PENNSYLVANIA, et al.",1972-089,matched,scotus,,TC,,"LEMON et al. v. KURTZMAN, SUPERINTENDENT OF PUBLIC INSTRUCTION OF PENNSYLVANIA, et al.",1972,human,1,0,1
+WaPo,148,2024,1,Glossip v. Oklahoma,2024-007,matched,,"e murder. Oklahoma's top criminal court nevertheless upheld the death sentence for Glossip, 61, leading to the Supreme Court case known as Glossip v. Oklahoma. At oral argument Wednesday, a majority of justices - conservatives as well as liberals - expressed concerns about the state court ruling and a",TC,,GLOSSIP v. OKLAHOMA,2024,machine_confirmed,1,0,1
+WaPo,149,2025,1,OKLAHOMA STATEWIDE CHARTER SCHOOL BOARD v. DRUMMOND,2024-064,matched,scotus,,TC,,OKLAHOMA STATEWIDE CHARTER SCHOOL BOARD v. DRUMMOND,2024,human,1,0,1
+WaPo,150,2014,0,,,,,,TC,,,,,,,1
+WaPo,151,2009,0,,,,,,TC,,,,,,,1
+WaPo,152,2022,1,Shelby County v. Holder,2012-073,matched,,"states from making voting changes without prior approval from the attorney general or a court ruling. Recent Supreme Court rulings, such as Shelby County v. Holder in 2013, have gutted that section of the law. The spokesman said McConnell's staff had analyzed census data from the Current Population Su",TC,,SHELBY COUNTY v. HOLDER,2012,machine_confirmed,1,0,1
+WaPo,153,2025,0,,,,,,TC,,,,,,,1
+WaPo,154,2019,0,,,no_cases_mentioned,,,TC,,,,,,,1
+WaPo,155,2015,0,,,,,,TC,,,,,,,1
+WaPo,156,2009,1,Roe v. Wade Supreme Court,1972-048,matched,,"eeds said Saturday that he would like abortion to be rare but favors no further legal restrictions on the practice and that he believes the Roe v. Wade Supreme Court decision that established a woman's right to an abortion should be upheld. McDonnell, who has said his beliefs are driven by his Catholic f",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,157,2008,0,,,,,,TC,,,,,,,1
+WaPo,158,2008,1,"MASSACHUSETTS, et al. v. ENVIRONMENTAL PROTECTION AGENCY et al.",2006-026,matched,scotus,,TC,,"MASSACHUSETTS, et al. v. ENVIRONMENTAL PROTECTION AGENCY et al.",2006,human,1,0,1
+WaPo,159,2010,0,,,,,,TC,,,,,,,1
+WaPo,160,2010,0,,,,,,TC,,,,,,,1
+WaPo,161,2008,0,,,,,,TC,,,,,,,1
+WaPo,162,2018,0,,,,,,TC,,,,,,,1
+WaPo,163,2021,1,Roe v. Wade,1972-048,matched,,n battle Judge Clarence Thomas said at his Supreme Court confirmation hearings in 1991 that he hadn't given that much thought to whether Roe v. Wade was correctly decided. But Justice Clarence Thomas took only months to reach a conclusion: The landmark 1973 ruling guaranteeing a woman's,TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,164,2016,0,,,,,,TC,,,,,,,1
+WaPo,165,2019,1,Timbs v. Indiana,2018-030,matched,,Thomas and Neil M. Gorsuch agreed with the outcome but said they would have relied on a different part of the 14th Amendment. The case is Timbs v. Indiana . robert.barnes@washpost.com,TC,,TIMBS v. INDIANA,2018,machine_confirmed,1,0,1
+WaPo,166,2019,0,,,,,,TC,,,,,,,1
+WaPo,167,2016,1,Brown v. Plata,2010-046,matched,,"people in 34 facilities that were designed for roughly 83,000 people. The effort was accelerated by the U.S. Supreme Court, which ruled in Brown v. Plata in 2011 that the state's overcrowded prisons amounted to cruel and unusual punishment. The court ordered the state to reduce its prison pop",TC,,"EDMUND G. BROWN, JR., GOVERNOR OF CALIFORNIA, et al., APPELLANTS v. MARCIANO PLATA et al.",2010,machine_confirmed,1,0,1
+WaPo,168,2010,0,,,,,,TC,,,,,,,1
+WaPo,169,2024,0,,,,,,TC,,,,,,,1
+WaPo,170,2012,0,,,,,,TC,,,,,,,1
+WaPo,171,2011,0,,,,,,TC,,,,,,,1
+WaPo,172,2011,0,,,,,,TC,,,,,,,1
+WaPo,173,2009,0,,,,,,TC,,,,,,,1
+WaPo,174,2024,1,"TIKTOK, INC. v. GARLAND",2024-049,matched,scotus,,TC,,"TIKTOK, INC. v. GARLAND",2024,human,1,0,1
+WaPo,175,2024,1,Roe v. Wade,1972-048,matched,,"Tuesday, the White House said the fallout from the ruling is ""exactly the type of chaos that we expected when the Supreme Court overturned Roe v. Wade and paved the way for politicians to dictate some of the most personal decisions families can make."" Here's what you need to know. What i",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,175,2024,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,176,2020,1,Roe v. Wade,1972-048,matched,,"Wednesday that he will attend Friday's March for Life, the annual gathering of antiabortion protesters that commemorates the anniversary of Roe v. Wade , the Supreme Court's landmark abortion decision. While some U.S. presidents have addressed the rally by phone or sent video greetings, Tr",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,177,2023,0,,,,,,TC,,,,,,,1
+WaPo,178,2018,0,,,,,,TC,,,,,,,1
+WaPo,179,2013,1,Cline v. Oklahoma Coalition for Reproductive,,,,new law constitutional so long as there was an exception when the woman's life or health is threatened. The case at the Supreme Court was Cline v. Oklahoma Coalition for Reproductive Justice. robert.barnes@washpost.com,TC,,,,machine_confirmed,1,0,1
+WaPo,180,2025,0,,,,,,TC,,,,,,,1
+WaPo,181,2019,0,,,,,,TC,,,,,,,1
+WaPo,182,2013,0,,,,,,TC,,,,,,,1
+WaPo,183,2012,1,,2009-012,matched,,"ion, which means the groups do not have to disclose their donors, has gained particular prominence since the Supreme Court ruled inCitizens United v. Federal Election Commissionthat corporations and unions could spend unlimited money on elections. The 2010 decision has contributed to a flood of money for groups such as",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+WaPo,184,2022,0,,,,,,TC,,,,,,,1
+WaPo,185,2009,0,,,,,,TC,,,,,,,1
+WaPo,186,2011,0,,,,,,TC,,,,,,,1
+WaPo,187,2022,1,Roe v. Wade,1972-048,matched,,"ated that the president's party loses seats in midterm elections, but Democrats thought they might defy that trend. Energized by the end of Roe v. Wade and buoyed by the GOP's elevation of polarizing, often untested candidates loyal to former president Donald Trump, Democrats sought to fram",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,187,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+WaPo,188,2016,1,Roe v. Wade,1972-048,matched,,"on and Trump, though arguably it relieved them of giving direct answers to his questions. Did Trump want to see the Supreme Court overturn Roe v. Wade , the ruling that upheld the right to abortion? Wallace asked. The Republican nominee said that would be the result of his Supreme Court n",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,189,2018,0,,,,,,TC,,,,,,,1
+WaPo,190,2017,0,,,,,,TC,,,,,,,1
+WaPo,191,2012,1,Roe v. Wade,1972-048,matched,,"e Court vacancy were to come up during a second term, he would be likely to appoint a justice he believed would be sympathetic to upholding Roe v. Wade, the decision that legalized abortion nationwide. He is a proponent of Planned Parenthood, and has moved to block efforts by some in Congr",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,192,2020,1,South Bay United Pentecostal Church v. Newsom,,,,,TC,,,,human,0,0,1
+WaPo,192,2020,2,Calvary Chapel Dayton Valley v. Sisolak,,,,,TC,,,,human,0,0,1
+WaPo,193,2014,1,Baze v. Rees,2007-031,matched,,"hat the most commonly used method did not violate the Eighth Amendment's ban on cruel and unusual punishment. But the lopsided decision in Baze v. Rees was misleading. Only two justices joined Chief Justice John G. Roberts Jr. in ruling that Kentucky's protocol, which had been used only onc",TC,,"RALPH BAZE AND THOMAS C. BOWLING v. JOHN D. REES, COMMISSIONER, KENTUCKY DEPARTMENT OF CORRECTIONS, ET AL",2007,machine_confirmed,1,0,1
+WaPo,194,2017,0,,,,,,TC,,,,,,,1
+WaPo,195,2025,0,,,,,,TC,,,,,,,1
+WaPo,196,2015,0,,,,,,TC,,,,,,,1
+WaPo,197,2023,1,Students for Fair Admissions v. President and Fellows of Harvard College,2022-009,matched,,"revious high court rulings as far back as 1978 had found to be permissible in the interest of helping schools promote diversity on campus. Students for Fair Admissions, the organization that challenged Harvard and UNC-Chapel Hill in court, had no immediate comment Monday on the administration's guidance. P",TC,,STUDENTS FOR FAIR ADMISSIONS INC. v. PRESIDENT & FELLOWS OF HARVARD COLLEGE,2022,machine_confirmed,1,0,1
+WaPo,198,2024,0,,,,,,TC,,,,,,,1
+WaPo,199,2019,1,Roe v. Wade,1972-048,matched,,"estation "" laws that have been consistently blocked by courts. Conservative lawmakers have said those state laws were efforts to challenge Roe v. Wade , the watershed 1973 Supreme Court decision that protects the right to have an abortion. But because the issue has not yet reached the Supr",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+WaPo,200,2019,1,United States v. Haymond,2018-045,matched,,"icy before the Senate Banking Committee. For developments, visit washingtonpost.com/business. 10 a.m. The Supreme Court hears arguments in United States v. Haymond , a case involving revoked prison terms, and Mont v. United States , a case regarding supervised releases from prison. Visit washingtonpost",TC,,UNITED STATES v. HAYMOND,2018,machine_confirmed,1,0,1
+WaPo,200,2019,2,MONT v. UNITED STATES,2018-049,matched,scotus,,TC,,MONT v. UNITED STATES,2018,human,1,0,1
+LAT,1,2010,0,,,,,,TC,,,,,,,1
+LAT,2,2019,1,Roe v. Wade,1972-048,matched,,"h, and decide whether states may enforce far stricter regulations on doctors who perform abortions. The case does not call for overturning Roe vs. Wade. But the election-year ruling will signal whether the court's conservative majority is ready to give states more leeway to regulate abortion, ev",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,2,2019,2,June Medical Services v. Gee,2019-040,matched,scotus,"since, judges and states have been sharply divided over what that means and which regulations are permissible. Oral arguments in June Medical Services vs. Gee are likely to be held next year, with a decision by June, just months before the presidential election. In a different abortion",TC,,JUNE MEDICAL SERVICES LLC v. RUSSO,2019,human,1,0,1
+LAT,2,2019,3,U.S. v. Sineneng-Smith,2019-043,matched,scotus,"allege that most hospitals avoid controversy by refusing to grant admitting privileges to doctors who perform abortions. But the U.S. 5th Circuit Court of Appeals said the law would not put an undue burden on many women, asserting that doctors probably could obtain admitting privileges",TC,,UNITED STATES v. SINENENG-SMITH,2019,human,1,0,1
+LAT,3,2013,0,,,,,,TC,,,,,,,1
+LAT,4,2008,0,,,,,,TC,,,,,,,1
+LAT,5,2008,0,,,,,,TC,,,,,,,1
+LAT,6,2014,1,OBERGEFELL v. HODGES,2014-070,matched,scotus,,TC,,OBERGEFELL v. HODGES,2014,human,1,0,1
+LAT,7,2022,0,,,,,,TC,,,,,,,1
+LAT,8,2025,1,Noem v. Abrego-Garcia,,,,,TC,,,,human,1,0,1
+LAT,9,2020,1,Bush v. Gore,2000-009,matched,,"These are the most foreboding words seen for some time in a Supreme Court opinion: ""As Chief Justice Rehnquist persuasively explained in Bush v. Gore..."" The phrase, which appeared this week in a concurrence written by Justice Brett Kavanaugh, sounds like grinding gears to anyone who cons",TC,,"GEORGE W. BUSH AND RICHARD CHENEY v. ALBERT GORE, JR., et al.",2000,machine_confirmed,1,0,1
+LAT,9,2020,2,DEMOCRATIC PARTY OF UNITED STATES et al. v. WISCONSIN ex rel. LA FOLLETTE et al.,1980-043,matched,scotus,"supreme court has been faithful to state law. Kavanaugh's shout-out to Bush vs. Gore on Monday came in a ""shadow docket"" case -- Democratic National Committee vs. Wisconsin State Legislature. He and the other justices vacated a federal appeals court decision that had extended a ballot deadline in Wisconsin. The case did n",TC,,DEMOCRATIC PARTY OF UNITED STATES et al. v. WISCONSIN ex rel. LA FOLLETTE et al.,1980,human,0,0,1
+LAT,10,2008,1,Roe v. Wade,1972-048,matched,,"Thousand Oaks :: Kmiec perpetuates a fallacy when he writes that ""McCain's commitment, as he stressed in the debate, is to try to reverse Roe vs. Wade. But Republicans have been after this for decades, and the effort has not saved a single child."" The truth is that the efforts have saved children. Self-de",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,11,2016,1,Korematsu v. United States,,,,"In its 1944 decision in Korematsu vs. United States, the Supreme Court upheld a wartime order sending Americans of Japanese racial ancestry to internment camps. To some, the decision belongs",TC,,,,machine_confirmed,1,0,1
+LAT,12,2020,1,Purcell v. Gonzalez,2006-001,matched,,"te where Democrats have mailed in more than two times as many ballots as Republicans. Several rulings this year have been premised on the ""Purcell principle,"" a doctrine stemming from a 2006 case in which the U.S. Supreme Court suggested that federal judges typically should not alter r",TC,,"HELEN PURCELL, MARICOPA COUNTY RECORDER, et al. v. MARIA M. GONZALEZ et al.",2006,machine_confirmed,1,0,1
+LAT,13,2019,0,,,,,,TC,,,,,,,1
+LAT,14,2020,1,Trump v. Pennsylvania and Little Sisters of the Poor,,,,ernment the authority to exempt large groups of employers. The justices were hearing the administration's appeal in a pair of cases called Trump vs. Pennsylvania and Little Sisters of the Poor vs. Pennsylvania.,TC,,,,machine_confirmed,1,0,1
+LAT,15,2010,0,,,,,,TC,,,,,,,1
+LAT,16,2023,0,,,,,,TC,,,,,,,1
+LAT,17,2025,0,,,,,,TC,,,,,,,1
+LAT,18,2024,1,"CITY OF GRANTS PASS, OREGON v. JOHNSON",2023-056,matched,scotus,,TC,,"CITY OF GRANTS PASS, OREGON v. JOHNSON",2023,human,1,0,1
+LAT,19,2017,1,Atkins v. Virginia,2001-070,matched,,"officers were hired to guard homes in affluent neighborhoods and security firms tripled in size. Manson and four of his followers -- Susan Atkins, Leslie Van Houten, Patricia Krenwinkel and Charles ""Tex"" Watson -- were convicted of murdering actress Sharon Tate, the wife of movie dire",TC,,DARYL RENARD ATKINS v. VIRGINIA,2001,machine_confirmed,1,0,1
+LAT,20,2020,0,,,,,,TC,,,,,,,1
+LAT,21,2016,1,UNITED STATES v. NEW YORK TELEPHONE CO.,1977-016,matched,scotus,,TC,,UNITED STATES v. NEW YORK TELEPHONE CO.,1977,human,1,0,1
+LAT,22,2012,0,,,,,,TC,,,,,,,1
+LAT,23,2024,1,Roe v. Wade's,1972-048,matched,,"Republicans scrambled to quickly replace the liberal justice with conservative Amy Coney Barrett, 48, who cast a deciding vote to overturn Roe vs. Wade's nationwide right to abortion. While two-term Presidents George W. Bush and Barack Obama each made just two appointments to the high court,",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,23,2024,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,24,2015,0,,,,,,TC,,,,,,,1
+LAT,25,2020,0,,,,,,TC,,,,,,,1
+LAT,26,2012,1,"NATIONAL FEDERATION OF INDEPENDENT BUSINESS, et al., PETITIONERS v. KATHLEEN SEBELIUS, SECRETARY OF HEALTH AND HUMAN SERVICES, et al.",2011-077,matched,scotus,,TC,,"NATIONAL FEDERATION OF INDEPENDENT BUSINESS, et al., PETITIONERS v. KATHLEEN SEBELIUS, SECRETARY OF HEALTH AND HUMAN SERVICES, et al.",2011,human,1,0,1
+LAT,27,2022,1,Roe v. Wade,1972-048,matched,,"ose abortion. Although most of those states had laws in place to ban abortion in almost all cases after the U.S. Supreme Court struck down Roe vs. Wade last month, Florida had only tightened its restrictions to ban abortion after 15 weeks of pregnancy -- down from 24 -- with no exceptions f",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,27,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,28,2019,0,,,,,,TC,,,,,,,1
+LAT,29,2012,1,Roe v. Wade,1972-048,matched,,"vatives after the remark was published. Romney had also previously said his goal was to nominate Supreme Court justices who would overturn Roe vs. Wade. During the primaries, Romney supported conservative views on immigration, describing as a ""model"" the controversial Arizona crackdown that has sin",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,30,2010,0,,,,,,TC,,,,,,,1
+LAT,31,2010,0,,,,,,TC,,,,,,,1
+LAT,32,2019,1,Rucho v. Common Cause,2018-062,matched,,"e court to reverse that ruling and declare that the Constitution gave the power over election districts to elected legislators. The case is Rucho vs. Common Cause. Meanwhile, a Maryland state attorney urged the justices to toss out a similar ruling that struck down its Democratic plan. That case is Lamone vs. Be",TC,,RUCHO v. COMMON CAUSE,2018,machine_confirmed,1,0,1
+LAT,32,2019,2,"Lamone v. Benisek.
+In",2017-052,matched,scotus,"ile, a Maryland state attorney urged the justices to toss out a similar ruling that struck down its Democratic plan. That case is Lamone vs. Benisek. In both cases, the architects of the election maps admitted they were acting for partisan motives. Three years ago, Republican st",TC,,BENISEK v. LAMONE,2017,human,1,0,1
+LAT,32,2019,3,Gill v. Whitford,2017-004,matched,scotus,"voters who filed the suit did not have standing to challenge the statewide electoral map for its state Assembly. That ruling, in Gill vs. Whitford, allowed the Wisconsin GOP to maintain a supermajority control of its lower legislative house, despite winning only 44% of the v",TC,,GILL v. WHITFORD,2017,human,1,0,1
+LAT,33,2022,1,Roe v. Wade,1972-048,matched,,"e Court decision. Abortion has been legal in Washington state since voters approved a 1970 ballot measure -- more than two years before the Roe vs. Wade ruling that legalized abortion nationwide. ""It would only take a single vote in Congress to make abortion a crime and punish women and doc",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,33,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,34,2020,0,,,,,,TC,,,,,,,1
+LAT,35,2009,1,"CONRAD M. BLACK, JOHN A. BOULTBEE, AND MARK S. KIPNIS v. UNITED STATES",2009-086,matched,scotus,,TC,,"CONRAD M. BLACK, JOHN A. BOULTBEE, AND MARK S. KIPNIS v. UNITED STATES",2009,human,1,0,1
+LAT,35,2009,2,,,,,,TC,,,,human,0,0,1
+LAT,35,2009,3,WEYHRAUCH v. UNITED STATES,2009-094,matched,scotus,,TC,,WEYHRAUCH v. UNITED STATES,2009,human,1,0,1
+LAT,35,2009,4,JEFFREY K. SKILLING v. UNITED STATES,2009-085,matched,scotus,,TC,,JEFFREY K. SKILLING v. UNITED STATES,2009,human,1,0,1
+LAT,36,2012,0,,,,,,TC,,,,,,,1
+LAT,37,2016,0,,,,,,TC,,,,,,,1
+LAT,38,2019,1,Roe v. Wade,1972-048,matched,,"into effect. Her plan would apply to jurisdictions that in the last 25 years have been found by court ruling or settlement to have violated Roe vs. Wade, the 1973 Supreme Court decision that protected abortion rights. The idea faces a number of hurdles, especially its need for a new federal",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,39,2024,0,,,,,,TC,,,,,,,1
+LAT,40,2010,0,,,,,,TC,,,,,,,1
+LAT,41,2018,0,,,,,,TC,,,,,,,1
+LAT,42,2013,0,,,,,,TC,,,,,,,1
+LAT,43,2014,0,,,,,,TC,,,,,,,1
+LAT,44,2020,0,,,,,,TC,,,,,,,1
+LAT,45,2017,0,,,,,,TC,,,,,,,1
+LAT,46,2024,0,,,,,,TC,,,,,,,1
+LAT,47,2018,0,,,,,,TC,,,,,,,1
+LAT,48,2022,0,,,,,,TC,,,,,,,1
+LAT,49,2013,0,,,,,,TC,,,,,,,1
+LAT,50,2011,0,,,,,,TC,,,,,,,1
+LAT,51,2025,1,EPPERSON et al. v. ARKANSAS,1968-010,matched,scotus,,TC,,EPPERSON et al. v. ARKANSAS,1968,human,1,0,1
+LAT,51,2025,2,"EDWARDS, GOVERNOR OF LOUISIANA, et al. v. AGUILLARD et al.",1986-130,matched,scotus,,TC,,"EDWARDS, GOVERNOR OF LOUISIANA, et al. v. AGUILLARD et al.",1986,human,1,0,1
+LAT,52,2023,0,,,,,,TC,,,,,,,1
+LAT,53,2015,0,,,,,,TC,,,,,,,1
+LAT,54,2024,1,BIDEN v. NEBRASKA,2022-038,matched,scotus,,TC,,BIDEN v. NEBRASKA,2022,human,1,0,1
+LAT,55,2012,1,BARION PERRY v. NEW HAMPSHIRE,2011-009,matched,scotus,,TC,,BARION PERRY v. NEW HAMPSHIRE,2011,human,1,0,1
+LAT,56,2016,0,,,,,,TC,,,,,,,1
+LAT,57,2015,0,,,no_cases_mentioned,,,TC,,,,,,,1
+LAT,58,2014,0,,,,,,TC,,,,,,,1
+LAT,59,2020,1,Bush v. Gore,2000-009,matched,,"ns do not know the takeaway information in this piece nor its relevance to our current political situation. Virgil Jose Apple Valley -- Bush vs. Gore won't apply Re ""The return of Bush vs. Gore,"" Opinion, Oct. 30 Harry Litman's excellent column is both enlightening and alarming. But let",TC,,"GEORGE W. BUSH AND RICHARD CHENEY v. ALBERT GORE, JR., et al.",2000,machine_confirmed,1,0,1
+LAT,60,2017,0,,,,,,TC,,,,,,,1
+LAT,61,2022,0,,,,,,TC,,,,,,,1
+LAT,62,2022,1,Citizens United v. Federal Election Commission,2009-012,matched,,"us infecting the American political process is money, specifically corporate money. The carrier of the sickness is the Supreme Court's 2010 Citizens United decision, which opened the floodgates to corporate spending on political campaigns. Big business has always had an outsized influence in p",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+LAT,63,2013,0,,,,,,TC,,,,,,,1
+LAT,64,2008,0,,,,,,TC,,,,,,,1
+LAT,65,2011,0,,,,,,TC,,,,,,,1
+LAT,66,2009,1,"SALIM AHMED HAMDAN v. DONALD H. RUMSFELD, SECRETARY OF DEFENSE, et al.",2005-086,matched,scotus,,TC,,"SALIM AHMED HAMDAN v. DONALD H. RUMSFELD, SECRETARY OF DEFENSE, et al.",2005,human,1,0,1
+LAT,67,2022,1,Moore v. Harper,2022-026,matched,,"ignore the vote tally in favor of Joe Biden and instead choose their own slate of electors, who would vote to reelect Trump. The case of Moore vs. Harper does not go that far, but it asks the court to uphold the notion that the state legislators have the sole and ""independent"" authority to se",TC,,MOORE v. HARPER,2022,machine_confirmed,1,0,1
+LAT,67,2022,2,ARIZONA STATE LEGISLATURE v. ARIZONA INDEPENDENT REDISTRICTING COMMISSION,2014-048,matched,scotus,,TC,,ARIZONA STATE LEGISLATURE v. ARIZONA INDEPENDENT REDISTRICTING COMMISSION,2014,human,1,0,1
+LAT,68,2012,0,,,,,,TC,,,,,,,1
+LAT,69,2024,0,,,,,,TC,,,,,,,1
+LAT,70,2021,0,,,,,,TC,,,,,,,1
+LAT,71,2024,0,,,,,,TC,,,,,,,1
+LAT,72,2009,0,,,,,,TC,,,,,,,1
+LAT,73,2009,1,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009-012,matched,scotus,,TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,human,1,0,1
+LAT,74,2008,0,,,,,,TC,,,,,,,1
+LAT,75,2014,0,,,,,,TC,,,,,,,1
+LAT,76,2019,1,DEPARTMENT OF COMMERCE v. NEW YORK,2018-068,matched,scotus,,TC,,DEPARTMENT OF COMMERCE v. NEW YORK,2018,human,1,0,1
+LAT,77,2009,0,,,,,,TC,,,,,,,1
+LAT,78,2017,0,,,,,,TC,,,,,,,1
+LAT,79,2017,1,Hernandez v. Mesa,2016-043,ambiguous,scotus,"ourt, arguing the justices should not permit a ""law-free zone in which U.S. agents can kill innocent civilians with impunity."" The case of Hernandez vs. Mesa will be the first argued in the Supreme Court by lawyers representing the Trump administration. In an interview, the family's attorney, Ro",TC,machine alternates: 2019-016; 2016-043 [decided_after_article] ,HERNANDEZ v. MESA,2016,machine_confirmed,1,0,1
+LAT,80,2021,1,Carson v. Makin,2021-024,matched,,"g state taxpayer funds to send their children to a church-sponsored school because no public ones are available in their area. The case of Carson vs. Makin poses the latest test of the line between church and state, at a time when the court's conservatives have increasingly sided with religious",TC,,CARSON v. MAKIN,2021,machine_confirmed,1,0,1
+LAT,81,2016,0,,,,,,TC,,,,,,,1
+LAT,82,2010,0,,,,,,TC,,,,,,,1
+LAT,83,2022,1,Roe v. Wade,1972-048,matched,,"up in the United States. From outside the Supreme Court in Washington to downtown Los Angeles, crowds protesting last week's reversal of Roe vs. Wade have been dotted with green. ""The green as a symbol carries international inspiration of the fight that women have waged across the world",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,83,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,84,2009,1,"UNITED STATES v. GRAYDON EARL COMSTOCK, JR., et al.",2009-050,matched,scotus,,TC,,"UNITED STATES v. GRAYDON EARL COMSTOCK, JR., et al.",2009,human,1,0,1
+LAT,85,2018,0,,,,,,TC,,,,,,,1
+LAT,86,2012,0,,,,,,TC,,,,,,,1
+LAT,87,2020,0,,,,,,TC,,,,,,,1
+LAT,88,2014,0,,,,,,TC,,,,,,,1
+LAT,89,2008,0,,,,,,TC,,,,,,,1
+LAT,90,2013,1,UNITED STATES v. WINDSOR,2012-079,matched,scotus,,TC,,UNITED STATES v. WINDSOR,2012,human,1,0,1
+LAT,91,2018,1,GREGG v. GEORGIA,1975-173,matched,scotus,,TC,,GREGG v. GEORGIA,1975,human,1,0,1
+LAT,92,2017,1,GILL v. WHITFORD,2017-004,matched,scotus,,TC,,GILL v. WHITFORD,2017,human,1,0,1
+LAT,92,2017,2,SHELBY COUNTY v. HOLDER,2012-073,matched,scotus,,TC,,SHELBY COUNTY v. HOLDER,2012,human,1,0,1
+LAT,92,2017,3,ABBOTT v. PEREZ,2017-072,matched,scotus,,TC,,ABBOTT v. PEREZ,2017,human,1,0,1
+LAT,93,2020,0,,,,,,TC,,,,,,,1
+LAT,94,2016,1,United States v. Reynolds,,ambiguous,,"ces in the Jim Crow South that used the criminal justice system to impose a similar three-way choice of ""pay, work or jail."" The 1914 case United States vs. Reynolds comes closest to today's problems. Alabama selectively prosecuted and convicted African Americans for minor crimes, imposed fines they coul",TC,machine alternates: 1969-040; 1952-051 ,,,machine_confirmed,1,0,1
+LAT,95,2013,1,Citizens United v. Federal Election Commission,2009-012,matched,,"of applications for ""social welfare"" exemptions. Many came from politically oriented organizations that sprang up after the Supreme Court's Citizens United decision loosening the rules for political donations. Between 2010 and 2012, the number of applications for tax exemption as social welfare",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+LAT,96,2009,0,,,,,,TC,,,,,,,1
+LAT,97,2020,0,,,,,,TC,,,,,,,1
+LAT,98,2013,1,Kelo v. City of New London,2004-069,matched,,"could pay more to sell their bonds. In fact, the Supreme Court has repeatedly upheld broad use of eminent domain, most recently in the 2005 Kelo decision. It may seem odd that the federal government is so disengaged from fixing the foreclosure crisis that community groups are turnin",TC,,"SUSETTE KELO, et al. v. CITY OF NEW LONDON, CONNECTICUT, et al.",2004,machine_confirmed,1,0,1
+LAT,99,2021,1,Roe v. Wade,1972-048,matched,,"e Texas scheme. The court's refusal to block the blatantly unconstitutional Texas law is also a strong signal that it is poised to overturn Roe vs. Wade. The Texas law, SB 8, which went into effect on Sept. 1, prohibits abortions before many women even know that they are pregnant. This blatantly violat",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,99,2021,2,Dobbs v. Jackson's Women's Health Organization,2021-019,matched,scotus,"court allowed the Texas law to remain in effect despite its clear conflict with Roe. Last week, the court heard oral arguments in Dobbs vs. Jackson's Women's Health Organization, a case about a Mississippi law that prohibits abortions after 15 weeks of pregnancy. It seemed clear that the conservatives on",TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,100,2021,0,,,,,,TC,,,,,,,1
+LAT,101,2024,1,Pistol Assn v. Bruen,2021-013,matched,,"hat the older measures might represent a legal tradition to be considered under the high court's history standard in New York State Rifle & Pistol Assn. vs. Bruen. ""These fifty laws identified by the Attorney General constitute a long, embarrassing, disgusting, insidious, reprehensible list of example",TC,,NEW YORK STATE RIFLE & PISTOL ASSOCIATION INC. v. BRUEN,2021,machine_confirmed,1,0,1
+LAT,101,2024,2,UNITED STATES v. RAHIMI,2023-012,matched,scotus,,TC,,UNITED STATES v. RAHIMI,2023,human,1,0,1
+LAT,102,2025,1,Humphrey's Executor v. United States,,,,"enate's Republican majority) was less their antiabortion cred than their proven animus toward the administrative state and the 1935 ruling, Humphrey's Executor, that gave rise to it. The conservatives' support for allowing presidents to fire independent government officials without cause could aff",TC,,,,machine_confirmed,1,0,1
+LAT,102,2025,2,Trump v. Slaughter,,,,,TC,not in SCDB,,,human,1,0,1
+LAT,103,2009,0,,,,,,TC,,,,,,,1
+LAT,104,2022,1,Roe v. Wade,1972-048,matched,,Simpson Los Angeles :: Silver linings in the form of vasectomies temper the anger I feel over the Supreme Court's Hobbs decision killing Roe vs. Wade. That vasectomies are on the rise is good news indeed. Fewer unwanted pregnancies will do more to prevent abortions than all the antiabortion zea,TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine,0,0,1
+LAT,104,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,105,2013,0,,,,,,TC,,,,,,,1
+LAT,106,2024,1,TRUMP v. ANDERSON,2023-023,matched,scotus,,TC,,TRUMP v. ANDERSON,2023,human,1,0,1
+LAT,107,2010,0,,,,,,TC,,,,,,,1
+LAT,108,2013,0,,,,,,TC,,,,,,,1
+LAT,109,2021,1,FURMAN v. GEORGIA,1971-170,matched,scotus,,TC,,FURMAN v. GEORGIA,1971,human,1,0,1
+LAT,109,2021,2,GREGG v. GEORGIA,1975-173,matched,scotus,,TC,,GREGG v. GEORGIA,1975,human,1,0,1
+LAT,110,2009,1,"VICKY S. CRAWFORD v. METROPOLITAN GOVERNMENT OF NASHVILLE AND DAVIDSON COUNTY, TENNESSEE",2008-016,matched,scotus,,TC,,"VICKY S. CRAWFORD v. METROPOLITAN GOVERNMENT OF NASHVILLE AND DAVIDSON COUNTY, TENNESSEE",2008,human,1,0,1
+LAT,111,2020,0,,,,,,TC,,,,,,,1
+LAT,112,2013,0,,,,,,TC,,,,,,,1
+LAT,113,2018,0,,,,,,TC,,,,,,,1
+LAT,114,2009,1,Safford Unified School District v. Redding,1952-004,matched,scotus,"t, alleging a violation of Savana's rights under the 4th Amendment, which forbids unreasonable searches by the government. The decision in Safford Unified School District vs. Redding was only a partial victory for the Reddings, however. The justices threw out their suit against Wilson and other school officials on the gr",TC,,SANFORD v. KEPNER,1952,machine_confirmed,1,0,1
+LAT,115,2024,0,,,,,,TC,,,,,,,1
+LAT,116,2025,1,Purcell v. Gonzalez,2006-001,matched,,which the majority said it was doing specifically to avoid problems with the Purcell principle. The Supreme Court handed down its order on Purcell vs. Gonzalez in 2006 without any briefing or oral argument. A federal court of appeals had found that a new Arizona election law requiring voters to sho,TC,,"HELEN PURCELL, MARICOPA COUNTY RECORDER, et al. v. MARIA M. GONZALEZ et al.",2006,machine_confirmed,1,0,1
+LAT,116,2025,2,ALLEN v. MILLIGAN,2022-004,matched,scotus,,TC,,ALLEN v. MILLIGAN,2022,human,1,0,1
+LAT,117,2024,1,Eisenstadt v. Baird,1971-079,matched,,"ion that legalized contraception for unmarried women, earning him the nickname the ""father"" of birth control. The privacy issues raised in Eisenstadt vs. Baird were cited less than a year later when the court voted to protect a woman's right to abortion in Roe vs. Wade. Baird was elated but prescie",TC,,"EISENSTADT, SHERIFF v. BAIRD",1971,machine_confirmed,1,0,1
+LAT,117,2024,2,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972-048,matched,scotus,,TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,human,1,0,1
+LAT,117,2024,3,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,117,2024,4,GRISWOLD et al. v. CONNECTICUT,1964-121,matched,scotus,,TC,,GRISWOLD et al. v. CONNECTICUT,1964,human,1,0,1
+LAT,118,2024,1,Brady v. Maryland,1962-096,matched,,"th histories of dishonesty and other misconduct. One is known as the Brady database -- a reference to the 1963 U.S. Supreme Court decision Brady vs. Maryland, which says prosecutors are required to turn over any evidence favorable to a defendant, including evidence of police misconduct. Accordin",TC,,BRADY v. MARYLAND,1962,machine_confirmed,1,0,1
+LAT,119,2016,0,,,,,,TC,,,,,,,1
+LAT,120,2017,1,Brady v. Maryland,1962-096,matched,,"sconduct that call their credibility into question. More to the point, prosecutors have a constitutional duty under the landmark 1963 case Brady vs. Maryland to inform defendants of information that calls the reliability of prosecution witnesses into question. If they don't have that information",TC,,BRADY v. MARYLAND,1962,machine_confirmed,1,0,1
+LAT,121,2009,1,CHRISTOPHER MICHAEL DEAN v. UNITED STATES,2008-050,matched,scotus,,TC,,CHRISTOPHER MICHAEL DEAN v. UNITED STATES,2008,human,1,0,1
+LAT,122,2017,0,,,,,,TC,,,,,,,1
+LAT,123,2016,1,FEDERAL ENERGY REGULATORY COMMISSION v. ELECTRIC POWER SUPPLY ASSOCIATION,2015-008,matched,scotus,,TC,,FEDERAL ENERGY REGULATORY COMMISSION v. ELECTRIC POWER SUPPLY ASSOCIATION,2015,human,1,0,1
+LAT,124,2019,1,Gideon v. Wainwright,1962-058,matched,,"ance. That principle was established by the 6th Amendment in 1789, although the actual right to counsel remained spotty until Clarence Earl Gideon's case famously went to the Supreme Court in 1963. The Gideon ruling established that any criminal defendant in any court had a right to an",TC,,"GIDEON v. WAINWRIGHT, CORRECTIONS DIRECTOR",1962,machine_confirmed,1,0,1
+LAT,125,2015,1,Brady v. Maryland,1962-096,matched,,"cer confidentiality and the due process rights guaranteed to the accused by the 14th Amendment and fleshed out in the landmark 1963 case of Brady vs. Maryland. Under the ruling, police officials in many California jurisdictions will continue to be virtual gate-keepers of potentially exculpatory evidence,",TC,,BRADY v. MARYLAND,1962,machine_confirmed,1,0,1
+LAT,126,2020,0,,,,,,TC,,,,,,,1
+LAT,127,2014,1,Miranda v. Arizona,1965-122,matched,,"ic until 2026, even though he retired in 1986. Justice Byron R. White destroyed many of his files, including those relating to the landmark Miranda case, which dealt with police interrogations, and Justice William J. Brennan Jr. allowed one law professor exclusive access to his records",TC,,MIRANDA v. ARIZONA,1965,machine_confirmed,1,0,1
+LAT,128,2019,0,,,,,,TC,,,,,,,1
+LAT,129,2021,1,Federal Republic of Germany v. Philipp,2020-026,matched,,"o its own citizens within its own borders is not the subject of international law,"" Chief Justice John G. Roberts Jr. said for the court in Federal Republic of Germany vs. Philipp. The court stopped short of dismissing the lawsuit, however. Roberts said the heirs could renew their claim in a lower court by arguing that Jew",TC,,FEDERAL REPUBLIC OF GERMANY v. PHILIPP,2020,machine_confirmed,1,0,1
+LAT,129,2021,2,REPUBLIC OF HUNGARY v. SIMON,2020-025,matched,scotus,,TC,,REPUBLIC OF HUNGARY v. SIMON,2020,human,1,0,1
+LAT,130,2009,0,,,,,,TC,,,,,,,1
+LAT,131,2020,1,Roe v. Wade,1972-048,matched,,"he year before Ginsburg arrived, Justices Antonin Scalia and Thomas issued angry dissents when the court fell one vote short of overturning Roe vs. Wade. Both vowed they would continue the fight and never accept the right to abortion as a settled precedent. Now, one of Scalia's favorite law clerk",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,132,2011,1,"NATIONAL FEDERATION OF INDEPENDENT BUSINESS, et al., PETITIONERS v. KATHLEEN SEBELIUS, SECRETARY OF HEALTH AND HUMAN SERVICES, et al.",2011-077,matched,scotus,,TC,,"NATIONAL FEDERATION OF INDEPENDENT BUSINESS, et al., PETITIONERS v. KATHLEEN SEBELIUS, SECRETARY OF HEALTH AND HUMAN SERVICES, et al.",2011,human,1,0,1
+LAT,133,2019,0,,,,,,TC,,,,,,,1
+LAT,134,2018,0,,,no_cases_mentioned,,,TC,,,,,,,1
+LAT,135,2022,1,Roe v. Wade,1972-048,matched,,"have come 'round again. Democrats' fortunes have improved significantly in the 21/2 months since the Supreme Court ruling that overturned Roe vs. Wade. Several factors are at play in that shift -- declining gasoline prices, Democrats' success in enacting parts of their agenda, as well as the aborti",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,135,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,136,2009,0,,,,,,TC,,,,,,,1
+LAT,137,2013,0,,,,,,TC,,,,,,,1
+LAT,138,2015,0,,,,,,TC,,,,,,,1
+LAT,139,2015,0,,,,,,TC,,,,,,,1
+LAT,140,2019,0,,,,,,TC,,,,,,,1
+LAT,141,2008,0,,,,,,TC,,,,,,,1
+LAT,142,2022,0,,,,,,TC,,,,,,,1
+LAT,143,2009,0,,,,,,TC,,,,,,,1
+LAT,144,2021,1,Roe v. Wade,1972-048,matched,,"hundreds of abortion restrictions, including near-total bans, eager to offer the vehicle to achieve a long-standing goal: the unwinding of Roe vs. Wade. The barrage of bills introduced this year -- the first legislative session since Justice Amy Coney Barrett was confirmed last fall, cementing t",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,144,2021,2,"PLANNED PARENTHOOD OF SOUTHEASTERN PENNSYLVANIA, et al. v. ROBERT P. CASEY, et al., ETC.",1991-117,matched,scotus,,TC,,"PLANNED PARENTHOOD OF SOUTHEASTERN PENNSYLVANIA, et al. v. ROBERT P. CASEY, et al., ETC.",1991,human,1,0,1
+LAT,145,2018,0,,,,,,TC,,,,,,,1
+LAT,146,2016,0,,,,,,TC,,,,,,,1
+LAT,147,2009,0,,,,,,TC,,,,,,,1
+LAT,148,2009,0,,,,,,TC,,,,,,,1
+LAT,149,2013,0,,,,,,TC,,,,,,,1
+LAT,150,2021,1,DEPARTMENT OF COMMERCE v. NEW YORK,2018-068,matched,scotus,,TC,,DEPARTMENT OF COMMERCE v. NEW YORK,2018,human,1,0,1
+LAT,151,2016,1,Roe v. Wade,1972-048,matched,,"tegies and is contrary to the long-held policies of state and national pro-life organizations. Before the Supreme Court's 1973 decision in Roe vs. Wade -- which legalized abortion for any reason, at any time of pregnancy -- state abortion laws targeted abortionists (those who performed abor",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,152,2015,0,,,,,,TC,,,,,,,1
+LAT,153,2011,1,Brown v. Entertainment Merchants Assn,2010-083,matched,,"endment cases has been consistent, the voting has not followed the usual conservative-liberal pattern. In Monday's decision in the case of Brown vs. Entertainment Merchants Assn., a 7-2 majority voted against California's law, but the justices were divided 5 to 4 over whether violence in the media could ever be regul",TC,,"EDMUND G. BROWN, JR., GOVERNOR OF CALIFORNIA, et al., PETITIONERS v. ENTERTAINMENT MERCHANTS ASSOCIATION, et al.",2010,machine_confirmed,1,0,1
+LAT,153,2011,2,"ARIZONA FREE ENTERPRISE CLUB'S FREEDOM CLUB PAC, et al., PETITIONERS v. KEN BENNETT, IN HIS OFFICIAL CAPACITY AS ARIZONA SECRETARY OF STATE, et al.",2010-084,matched,scotus,,TC,,"ARIZONA FREE ENTERPRISE CLUB'S FREEDOM CLUB PAC, et al., PETITIONERS v. KEN BENNETT, IN HIS OFFICIAL CAPACITY AS ARIZONA SECRETARY OF STATE, et al.",2010,human,1,0,1
+LAT,153,2011,3,"FEDERAL COMMUNICATIONS COMMISSION, et al. v. FOX TELEVISION STATIONS, INC., et al.",2008-049,matched,scotus,,TC,,"FEDERAL COMMUNICATIONS COMMISSION, et al. v. FOX TELEVISION STATIONS, INC., et al.",2008,human,1,0,1
+LAT,153,2011,4,UNITED STATES v. ROBERT J. STEVENS,2009-047,matched,scotus,,TC,,UNITED STATES v. ROBERT J. STEVENS,2009,human,1,0,1
+LAT,153,2011,5,"SORRELL, ATTORNEY GENERAL OF VERMONT, et al. v. IMS HEALTH INC. ET AL",2010-077,matched,scotus,,TC,,"SORRELL, ATTORNEY GENERAL OF VERMONT, et al. v. IMS HEALTH INC. ET AL",2010,human,1,0,1
+LAT,154,2020,0,,,no_cases_mentioned,,,TC,,,,,,,1
+LAT,155,2023,1,ARIZONA v. CALIFORNIA et al.,1962-127,matched,scotus,,TC,,ARIZONA v. CALIFORNIA et al.,1962,human,1,0,1
+LAT,156,2009,1,Roe v. Wade,1972-048,matched,,"during their interview. But he indicated that the White House was nonetheless sure that she agrees with the constitutional underpinnings of Roe vs. Wade, which 36 years ago provided abortion rights nationwide. ""In their discussions, they talked about the theory of constitutional interpretat",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,157,2009,0,,,,,,TC,,,,,,,1
+LAT,158,2022,1,Roe v. Wade,1972-048,matched,,"hared and with whom."" That could be a concern in states that moved to prohibit abortion after the Supreme Court's reversal of the landmark Roe vs. Wade decision. Residents of California, where abortion remains legal, do get some protection through the state's data privacy laws. Californian",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,158,2022,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,159,2016,1,Montgomery v. Louisiana,2015-006,matched,,"id not reflect irreparable corruption; and if it did not, their hope for some years outside prison walls must be restored."" His opinion in Montgomery vs. Louisiana was joined by Chief Justice John G. Roberts Jr. and Justices Ruth Bader Ginsburg, Stephen G. Breyer, Sonia Sotomayor and Elena Kagan. Just",TC,,MONTGOMERY v. LOUISIANA,2015,machine_confirmed,1,0,1
+LAT,160,2019,0,,,,,,TC,,,,,,,1
+LAT,161,2020,0,,,,,,TC,,,,,,,1
+LAT,162,2019,1,United States v. Nixon,1973-172,matched,,"as a nearly absolute shield from being forced to disclose information to Congress. The famous precedent in this area is the 1974 ruling in United States vs. Nixon, in which the Supreme Court upheld an order requiring Nixon to turn over his Oval Office tapes to the grand jury investigating the Watergat",TC,,"UNITED STATES v. NIXON, PRESIDENT OF THE UNITED STATES, et al.",1973,machine_confirmed,1,0,1
+LAT,162,2019,2,"TRUMP v. MAZARS USA, LLP",2019-074,matched,scotus,,TC,,"TRUMP v. MAZARS USA, LLP",2019,human,1,0,1
+LAT,162,2019,3,TRUMP v. VANCE,2019-045,matched,scotus,,TC,,TRUMP v. VANCE,2019,human,1,0,1
+LAT,163,2016,1,Maryland v. King,2012-050,matched,,"arge people with other crimes. DNA samples are at most ""a minor intrusion"" on the privacy of someone who has been arrested, Kennedy said in Maryland vs. King, which upheld laws in California and across the nation. Kennedy and Breyer are likely to continue to play key roles when the court returns",TC,,"MARYLAND, PETITIONER v. ALONZO JAY KING, JR.",2012,machine_confirmed,1,0,1
+LAT,163,2016,2,WHOLE WOMAN'S HEALTH v. HELLERSTEDT,2015-048,matched,scotus,,TC,,WHOLE WOMAN'S HEALTH v. HELLERSTEDT,2015,human,1,0,1
+LAT,163,2016,3,FISHER v. UNIVERSITY OF TEXAS AT AUSTIN,2015-029,matched,scotus,,TC,,FISHER v. UNIVERSITY OF TEXAS AT AUSTIN,2015,human,1,0,1
+LAT,164,2022,0,,,,,,TC,,,,,,,1
+LAT,165,2025,1,San Francisco v. EPA,2024-008,matched,,"crushing penalties if the quality of the water in its receiving waters falls below the applicable standards,"" he said for a 5-4 majority in San Francisco vs. EPA. He said the EPA retains ample authority to prevent water pollution. ""If the EPA does its work, our holding should have no adverse effect on w",TC,,CITY AND COUNTY OF SAN FRANCISCO v. ENVIRONMENTAL PROTECTION AGENCY,2024,machine_confirmed,1,0,1
+LAT,166,2014,1,"HARRIET PAULEY, SURVIVOR OF JOHN C. PAULEY v. BETHENERGY MINES, INC., ET AL",1990-121,matched,scotus,,TC,,"HARRIET PAULEY, SURVIVOR OF JOHN C. PAULEY v. BETHENERGY MINES, INC., ET AL",1990,human,1,0,1
+LAT,167,2012,1,Citizens United v. Federal Election Commission,2009-012,matched,,"ot be bought and sold in shady backroom deals."" The rise of so-called dark money is a byproduct of the U.S. Supreme Court's 2010 ruling in Citizens United vs. Federal Election Commission, which lifted the ban on direct political expenditures by corporations. That triggered a surge of election activity by groups incorporated",TC,,CITIZENS UNITED v. FEDERAL ELECTION COMMISSION,2009,machine_confirmed,1,0,1
+LAT,168,2020,0,,,,,,TC,,,,,,,1
+LAT,169,2008,0,,,,,,TC,,,,,,,1
+LAT,170,2019,0,,,,,,TC,,,,,,,1
+LAT,171,2015,0,,,,,,TC,,,,,,,1
+LAT,172,2025,0,,,,,,TC,,,,,,,1
+LAT,173,2018,1,Roe v. Wade,1972-048,matched,,"akota's Heidi Heitkamp and more senators to approve Trump's nominee. John Tintle Nipomo, Calif. :: Those who predict the overturning of Roe vs. Wade (and Planned Parenthood vs. Casey) are premature. First, one of the justices may well write a ""profile in courage"" and not vote to overtur",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,173,2018,2,Planned Parenthood v. Casey,1991-117,matched,scotus,"ore senators to approve Trump's nominee. John Tintle Nipomo, Calif. :: Those who predict the overturning of Roe vs. Wade (and Planned Parenthood vs. Casey) are premature. First, one of the justices may well write a ""profile in courage"" and not vote to overturn settled law. Second,",TC,,"PLANNED PARENTHOOD OF SOUTHEASTERN PENNSYLVANIA, et al. v. ROBERT P. CASEY, et al., ETC.",1991,human,1,0,1
+LAT,174,2017,0,,,,,,TC,,,,,,,1
+LAT,175,2014,0,,,,,,TC,,,,,,,1
+LAT,176,2010,1,JOHN GEDDES LAWRENCE AND TYRON GARNER v. TEXAS,2002-083,matched,scotus,,TC,,JOHN GEDDES LAWRENCE AND TYRON GARNER v. TEXAS,2002,human,1,0,1
+LAT,177,2025,0,,,,,,TC,,,,,,,1
+LAT,178,2008,0,,,,,,TC,,,,,,,1
+LAT,179,2020,0,,,,,,TC,,,,,,,1
+LAT,180,2017,0,,,,,,TC,,,,,,,1
+LAT,181,2012,0,,,,,,TC,,,,,,,1
+LAT,182,2016,0,,,,,,TC,,,,,,,1
+LAT,183,2010,0,,,,,,TC,,,,,,,1
+LAT,184,2019,0,,,,,,TC,,,,,,,1
+LAT,185,2018,0,,,,,,TC,,,,,,,1
+LAT,186,2010,0,,,,,,TC,,,,,,,1
+LAT,187,2014,0,,,no_cases_mentioned,,,TC,,,,,,,1
+LAT,188,2024,0,,,,,,TC,,,,,,,1
+LAT,189,2021,1,Roe v. Wade,1972-048,matched,,"ballot next year. The U.S. Supreme Court declined to block the Texas law but plans to consider a Mississippi case challenging the landmark Roe vs. Wade decision next month, with a ruling likely by June that could allow antiabortion laws to take effect in half the states. ""A lot of people a",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,189,2021,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,190,2020,0,,,,,,TC,,,,,,,1
+LAT,191,2008,0,,,,,,TC,,,,,,,1
+LAT,192,2013,1,"ASSOCIATION FOR MOLECULAR PATHOLOGY, et al., PETITIONERS v. MYRIAD GENETICS, INC., et al.",2012-059,matched,scotus,,TC,,"ASSOCIATION FOR MOLECULAR PATHOLOGY, et al., PETITIONERS v. MYRIAD GENETICS, INC., et al.",2012,human,1,0,1
+LAT,193,2023,1,FOOD AND DRUG ADMINISTRATION v. ALLIANCE FOR HIPPOCRATIC MEDICINE,2023-049,matched,scotus,,TC,,FOOD AND DRUG ADMINISTRATION v. ALLIANCE FOR HIPPOCRATIC MEDICINE,2023,human,1,0,1
+LAT,194,2013,1,HOLLINGSWORTH v. PERRY,2012-077,matched,scotus,,TC,,HOLLINGSWORTH v. PERRY,2012,human,0,0,1
+LAT,194,2013,2,UNITED STATES v. WINDSOR,2012-079,matched,scotus,,TC,,UNITED STATES v. WINDSOR,2012,human,1,0,1
+LAT,195,2011,1,"JAMAL KIYEMBA et al. v. BARACK H. OBAMA, PRESIDENT OF THE UNITED STATES et al.",2009-030,matched,scotus,,TC,,"JAMAL KIYEMBA et al. v. BARACK H. OBAMA, PRESIDENT OF THE UNITED STATES et al.",2009,human,1,0,1
+LAT,196,2024,1,Roe v. Wade,1972-048,matched,,"l disagreements, both parties are hyper-focused on this issue this electoral cycle because of the Supreme Court's 2022 decision to overturn Roe vs. Wade, the landmark 1973 ruling that granted federal protection of abortion rights. Since then, several states have severely restricted abortion",TC,,"ROE et al. v. WADE, DISTRICT ATTORNEY OF DALLAS COUNTY",1972,machine_confirmed,1,0,1
+LAT,196,2024,2,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021-019,matched,scotus,,TC,,DOBBS v. JACKSON WOMEN'S HEALTH ORGANIZATION,2021,human,1,0,1
+LAT,197,2015,0,,,,,,TC,,,,,,,1
+LAT,198,2017,0,,,,,,TC,,,,,,,1
+LAT,199,2015,1,Shelby County v. Holder,2012-073,matched,,"l enjoyed bipartisan support no matter which party controlled Congress or the White House. But two years ago, the Supreme Court gutted the Voting Rights Act. In Shelby County vs. Holder, the court nullified the provision that required states with a history of discrimination to obtain federal approval before enacting changes",TC,,SHELBY COUNTY v. HOLDER,2012,machine_confirmed,1,0,1
+LAT,200,2017,1,"TRUMP, PRESIDENT OF U.S. v. HAWAII",2017-074,matched,scotus,,TC,,"TRUMP, PRESIDENT OF U.S. v. HAWAII",2017,human,1,0,1

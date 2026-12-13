@@ -1,0 +1,5 @@
+run,articles,tp,missed,extras_total,coder_outside_window,coder_ambiguous,named_in_article,likely_fp,articles_with_likely_fp,likely_fp_per_article,precision_all_extras,precision_fp_plus_named,precision_likely_fp_only,recall
+gemma_prompt_4,103,97,25,239,0,0,17,222,84,2.16,0.29,0.29,0.3,0.8
+phi_prompt_3,103,100,22,22,0,0,12,10,10,0.1,0.82,0.82,0.91,0.82
+either,103,117,5,253,0,0,25,228,85,2.21,0.32,0.32,0.34,0.96
+both,103,80,42,8,0,0,4,4,4,0.04,0.91,0.91,0.95,0.66

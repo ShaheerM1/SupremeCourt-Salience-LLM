@@ -1,0 +1,20 @@
+run_time_utc: 2026-08-20 05:09:40 UTC
+elapsed_seconds: 152.8
+R: R version 4.5.2 (2025-10-31)
+backend: ollama
+model: llama3.1:8b
+llm_url: http://localhost:11434/api/chat
+num_ctx: 16384
+temperature: 0
+scdb: SCDB_2025_01_caseCentered_Citation.csv ( 9341 cases )
+inputs: LA Times=LA Times articles sample 200.csv; NY Times=NYT articles sample 200.csv; Washington Post=Washington Post articles sample 200.csv
+n_articles_per_paper: 5 mode: head
+date_window_days: 420
+max_candidates: 60 batch: 20
+min_confidence: 0.5
+drop_decision_stage: FALSE
+articles_processed: 15
+articles_screened_positive: 4
+article_case_pairs_returned: 12
+article_case_pairs_kept: 12
+distinct_cases: 12

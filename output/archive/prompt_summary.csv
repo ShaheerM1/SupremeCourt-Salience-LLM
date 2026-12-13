@@ -1,0 +1,34 @@
+"column","type","model","model_tag","prompt","match","missed","extra","recall","precision","f1"
+"gemma_prompt_3","single run","gemma","gemma3:12b","prompt_3",33,6,5,0.85,0.87,0.86
+"llama_prompt_3","single run","llama","llama3.1:8b","prompt_3",35,4,8,0.9,0.81,0.85
+"phi_prompt_3","single run","phi","phi4:14b","prompt_3",35,4,8,0.9,0.81,0.85
+"phi_prompt_4","single run","phi","phi4:14b","prompt_4",33,6,6,0.85,0.85,0.85
+"phi_prompt_2","single run","phi","phi4:14b","prompt_2",34,5,10,0.87,0.77,0.82
+"prompt_3_any","ensemble","","","",36,3,13,0.92,0.73,0.81
+"vote_majority","ensemble","","","",31,8,6,0.79,0.84,0.81
+"vote_3plus","ensemble","","","",37,2,17,0.95,0.69,0.8
+"qwen_prompt_2","single run","qwen","qwen2.5:14b","prompt_2",30,9,6,0.77,0.83,0.8
+"phi_any","ensemble","","","",38,1,20,0.97,0.66,0.79
+"qwen_prompt_5","single run","qwen","qwen2.5:14b","prompt_5",30,9,7,0.77,0.81,0.79
+"prompt_5_any","ensemble","","","",36,3,17,0.92,0.68,0.78
+"phi_prompt_5","single run","phi","phi4:14b","prompt_5",30,9,9,0.77,0.77,0.77
+"qwen_prompt_3","single run","qwen","qwen2.5:14b","prompt_3",28,11,7,0.72,0.8,0.76
+"qwen_prompt_1","single run","qwen","qwen2.5:14b","prompt_1",28,11,8,0.72,0.78,0.75
+"phi_prompt_1","single run","phi","phi4:14b","prompt_1",28,11,8,0.72,0.78,0.75
+"qwen_prompt_4","single run","qwen","qwen2.5:14b","prompt_4",31,8,13,0.79,0.7,0.74
+"vote_2plus","ensemble","","","",38,1,26,0.97,0.59,0.73
+"prompt_2_any","ensemble","","","",35,4,21,0.9,0.62,0.73
+"prompt_1_any","ensemble","","","",29,10,13,0.74,0.69,0.71
+"qwen_any","ensemble","","","",34,5,24,0.87,0.59,0.7
+"llama_prompt_2","single run","llama","llama3.1:8b","prompt_2",27,12,11,0.69,0.71,0.7
+"llama_prompt_1","single run","llama","llama3.1:8b","prompt_1",25,14,7,0.64,0.78,0.7
+"gemma_prompt_2","single run","gemma","gemma3:12b","prompt_2",27,12,13,0.69,0.68,0.68
+"gemma_prompt_1","single run","gemma","gemma3:12b","prompt_1",24,15,8,0.62,0.75,0.68
+"gemma_prompt_5","single run","gemma","gemma3:12b","prompt_5",26,13,12,0.67,0.68,0.67
+"llama_any","ensemble","","","",36,3,35,0.92,0.51,0.66
+"llama_prompt_4","single run","llama","llama3.1:8b","prompt_4",30,9,23,0.77,0.57,0.66
+"llama_prompt_5","single run","llama","llama3.1:8b","prompt_5",21,18,9,0.54,0.7,0.61
+"gemma_prompt_4","single run","gemma","gemma3:12b","prompt_4",34,5,71,0.87,0.32,0.47
+"gemma_any","ensemble","","","",37,2,85,0.95,0.3,0.46
+"prompt_4_any","ensemble","","","",35,4,94,0.9,0.27,0.42
+"vote_any","ensemble","","","",39,0,115,1,0.25,0.4

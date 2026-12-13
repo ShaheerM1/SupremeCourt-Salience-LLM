@@ -1,0 +1,317 @@
+---
+title: "Salience GenAI (simple) — block-by-block"
+output: html_document
+editor_options:
+  chunk_output_type: console
+---
+
+Simplified GenAI update of Clark, Lax & Rice, *Measuring the Political Salience
+of Supreme Court Cases*. One LLM call per article via Ollama; reproduces the
+paper's coverage-stage rules and the `Stories_csn` count table.
+
+Run the chunks in order (Ctrl/Cmd+Shift+Enter, or the green ▶ on each chunk).
+Chunks 1–7 just define things; chunk 8 is the long one that hits the LLM.
+
+**Expected inputs** (in the working directory set below):
+`SCDB_2025_01_caseCentered_Citation.csv`, `LA Times articles sample 200.csv`,
+`NYT articles sample 200.csv`, `Washington Post articles sample 200.csv`.
+
+**Outputs:** `output/article_case_identifications.csv` (one row per match) and
+`output/stories_by_case_stage_paper.csv` (case × stage × newspaper counts).
+
+---
+
+## 1. Working directory + settings
+
+Edit `N_ARTICLES` before the first real run. `knitr::opts_knit$set(root.dir=)`
+matters only if you knit; `setwd()` is what applies when running chunks
+interactively.
+
+```{r settings}
+# Run from the repository root (open salience-llm.Rproj)
+knitr::opts_knit$set(root.dir = "~/Documents/University Data/Salience - LLM")
+
+N_ARTICLES     <- 10                 # articles per newspaper. Use Inf for all.
+OLLAMA_URL     <- "http://localhost:11434/api/chat"
+OLLAMA_MODEL   <- "llama3.1:8b"      # must match a name from `ollama list`
+DATE_WINDOW    <- 420                # days around the article date to search SCDB
+MAX_CANDIDATES <- 40                 # candidate cases shown to the LLM per article
+MIN_CONFIDENCE <- 0.5                # drop LLM matches below this confidence
+
+PAPERS <- c(
+  "LA Times"        = "data/LA Times articles sample 200.csv",
+  "NY Times"        = "data/NYT articles sample 200.csv",
+  "Washington Post" = "data/Washington Post articles sample 200.csv"
+)
+
+STAGES <- c("early", "argument", "pending", "decision")
+```
+
+## 2. Packages, folders, helpers
+
+```{r setup-helpers}
+if (!requireNamespace("httr2", quietly = TRUE))
+  stop("Missing package. Run: install.packages('httr2')")
+if (!requireNamespace("jsonlite", quietly = TRUE))
+  stop("Missing package. Run: install.packages('jsonlite')")
+library(httr2); library(jsonlite)
+
+dir.create("output", showWarnings = FALSE)
+dir.create("output/llm_cache", showWarnings = FALSE, recursive = TRUE)
+
+`%||%` <- function(x, y)
+  if (is.null(x) || length(x) == 0 || (length(x) == 1 && is.na(x))) y else x
+
+# check.names = FALSE so "Publication date" etc. keep their real names
+read_csv <- function(path, ...) read.csv(path, check.names = FALSE,
+                                         colClasses = "character", ...)
+
+digest_str <- function(x) {
+  tf <- tempfile(); writeLines(x, tf, useBytes = TRUE)
+  on.exit(unlink(tf)); unname(tools::md5sum(tf))
+}
+
+parse_date <- function(x) {
+  x <- trimws(as.character(x))
+  out <- as.Date(rep(NA, length(x)))
+  for (fmt in c("%m/%d/%Y", "%Y-%m-%d", "%b %d, %Y")) {
+    todo <- is.na(out) & nzchar(x)
+    out[todo] <- suppressWarnings(as.Date(x[todo], format = fmt))
+  }
+  out
+}
+```
+
+## 3. Load SCDB and build per-case word lists
+
+```{r load-scdb}
+STOPWORDS <- c("the","and","for","inc","llc","ltd","corp","corporation","co",
+               "et","al","ex","rel","united","states","state","city","county",
+               "department","commissioner","board","commission","district",
+               "attorney","general","secretary","director","governor")
+
+case_words <- function(name) {
+  w <- tolower(gsub("[^a-z ]", " ", tolower(name)))
+  w <- unique(strsplit(trimws(gsub(" +", " ", w)), " ")[[1]])
+  w[nchar(w) >= 4 & !(w %in% STOPWORDS)]
+}
+
+cat("Loading SCDB...\n")
+scdb <- read_csv("data/SCDB_2025_01_caseCentered_Citation.csv")
+scdb <- scdb[!duplicated(scdb$caseId), ]
+scdb$dec_date <- parse_date(scdb$dateDecision)
+# reargued cases: use the reargument date as the "real" argument date
+scdb$arg_date <- parse_date(ifelse(nzchar(scdb$dateRearg), scdb$dateRearg,
+                                   scdb$dateArgument))
+scdb$words    <- lapply(scdb$caseName, case_words)
+cat("  ", nrow(scdb), "cases loaded\n")
+```
+
+## 4. Ollama call + on-disk cache
+
+Re-running costs nothing extra: identical prompts are served from
+`output/llm_cache`.
+
+```{r ask-llm}
+ask_llm <- function(system_prompt, user_prompt, cache_key) {
+  cache_file <- file.path("output/llm_cache", paste0(cache_key, ".json"))
+  if (file.exists(cache_file)) {
+    cached <- tryCatch(fromJSON(cache_file, simplifyVector = TRUE),
+                       error = function(e) NULL)
+    if (!is.null(cached)) return(cached)
+  }
+
+  resp <- request(OLLAMA_URL) |>
+    req_body_json(list(
+      model = OLLAMA_MODEL, stream = FALSE, format = "json",
+      options = list(temperature = 0),
+      messages = list(list(role = "system", content = system_prompt),
+                      list(role = "user",   content = user_prompt))
+    )) |>
+    req_timeout(180) |>
+    req_perform()
+
+  content <- resp_body_json(resp)$message$content
+  parsed <- fromJSON(content, simplifyVector = TRUE)
+  write(toJSON(parsed, auto_unbox = TRUE, null = "null"), cache_file)
+  parsed
+}
+```
+
+## 5. Preflight — fail fast if Ollama isn't up
+
+```{r preflight}
+cat("Checking Ollama at", OLLAMA_URL, "with model", OLLAMA_MODEL, "...\n")
+preflight <- tryCatch(
+  ask_llm('Reply with JSON only: {"ok": true}', "ping", "_preflight"),
+  error = function(e) e
+)
+if (inherits(preflight, "error")) {
+  stop("\nCan't reach Ollama / model '", OLLAMA_MODEL, "'.\n",
+       "  error: ", conditionMessage(preflight), "\n",
+       "Checks: is `ollama serve` running? Does `ollama list` show '",
+       OLLAMA_MODEL, "'?\n", call. = FALSE)
+}
+cat("  OK\n")
+```
+
+## 6. Candidate retrieval
+
+Date window, ranked by words shared with the case name.
+
+```{r find-candidates}
+find_candidates <- function(article_text, pub_date) {
+  near <- scdb[
+    (!is.na(scdb$dec_date) & abs(as.numeric(scdb$dec_date - pub_date)) <= DATE_WINDOW) |
+    (!is.na(scdb$arg_date) & abs(as.numeric(scdb$arg_date - pub_date)) <= DATE_WINDOW), ]
+  if (!nrow(near)) return(near)
+
+  text_words <- unique(strsplit(gsub("[^a-z ]", " ", tolower(article_text)), " ")[[1]])
+  near$hits <- vapply(near$words, function(w) sum(w %in% text_words), integer(1))
+  near <- near[order(-near$hits), ]
+  head(near, MAX_CANDIDATES)
+}
+```
+
+## 7. Identification prompt + stage rules
+
+```{r identify-and-stage}
+IDENTIFY_SYSTEM <- paste(
+  "You identify which U.S. Supreme Court case, if any, a newspaper article",
+  "covers. Choose ONLY from the candidate cases given by the user - never",
+  "invent a caseId. If the article is not about any candidate case, return",
+  "caseId: null. The article may name the case by party names, a lower-court",
+  "caption, a single litigant, or just the legal question rather than the",
+  "exact caption - match on substance.",
+  'Schema: {"caseId": string or null, "confidence": number, "evidence": string}',
+  sep = "\n"
+)
+
+identify_case <- function(article_text, candidates, cache_key) {
+  if (!nrow(candidates)) return(NULL)
+  cand_json <- toJSON(
+    data.frame(caseId = candidates$caseId, caseName = candidates$caseName,
+               dateArgument = format(candidates$arg_date),
+               dateDecision = format(candidates$dec_date)),
+    dataframe = "rows", auto_unbox = TRUE, na = "null")
+
+  user <- paste0("Candidate cases:\n", cand_json, "\n\nArticle:\n",
+                 substr(article_text, 1, 10000))
+  out <- tryCatch(ask_llm(IDENTIFY_SYSTEM, user, cache_key),
+                  error = function(e) {
+                    warning(cache_key, ": ", conditionMessage(e)); NULL })
+  if (is.null(out)) return(NULL)
+  caseId <- out$caseId %||% NA
+  if (is.null(caseId) || is.na(caseId) || !nzchar(as.character(caseId))) return(NULL)
+  list(caseId     = as.character(caseId),
+       confidence = as.numeric(out$confidence %||% 0.5),
+       evidence   = as.character(out$evidence %||% ""))
+}
+
+# Coverage stage, from the paper's rules (article date vs argument/decision)
+stage_for <- function(pub_date, arg_date, dec_date) {
+  if (!is.na(dec_date) && pub_date > dec_date)
+    return(if (as.numeric(pub_date - dec_date) <= 365) "decision" else NA)
+  if (!is.na(arg_date) && abs(as.numeric(pub_date - arg_date)) <= 7) return("argument")
+  if (!is.na(arg_date) && pub_date > arg_date + 7) return("pending")
+  if (!is.na(dec_date) && as.numeric(dec_date - pub_date) <= 365) return("early")
+  NA
+}
+```
+
+### Optional: sanity-check one article before the full run
+
+```{r spot-check, eval=FALSE}
+a1 <- read_csv(PAPERS[["NY Times"]])[1, ]
+d1 <- parse_date(a1[["Publication date"]])
+t1 <- paste(a1[["Headline"]], a1[["Abstract"]], a1[["Full text"]])
+c1 <- find_candidates(t1, d1)
+head(c1[, c("caseId", "caseName", "hits")], 10)
+identify_case(t1, c1, cache_key = paste0("id_spot_", digest_str(t1)))
+```
+
+## 8. Main loop (the slow one)
+
+```{r main-loop}
+rows <- list()
+for (paper in names(PAPERS)) {
+  path <- PAPERS[[paper]]
+  if (!file.exists(path)) {
+    warning("Skipping ", paper, ": ", path, " not found"); next
+  }
+
+  articles <- read_csv(path)
+  articles <- head(articles, if (is.infinite(N_ARTICLES)) nrow(articles) else N_ARTICLES)
+  cat("\n", paper, ": ", nrow(articles), " articles\n", sep = "")
+
+  for (i in seq_len(nrow(articles))) {
+    a <- articles[i, ]
+    pub_date <- parse_date(a[["Publication date"]])
+    if (is.na(pub_date)) next
+
+    text <- paste(a[["Headline"]], a[["Abstract"]], a[["Full text"]])
+    article_id <- paste0(substr(gsub(" ", "", paper), 1, 3), i)
+    cat("  [", i, "/", nrow(articles), "] ",
+        substr(a[["Headline"]], 1, 60), "\n", sep = "")
+
+    candidates <- find_candidates(text, pub_date)
+    match <- identify_case(text, candidates,
+                           cache_key = paste0("id_", article_id, "_", digest_str(text)))
+    if (is.null(match) || match$confidence < MIN_CONFIDENCE) next
+
+    case  <- scdb[scdb$caseId == match$caseId, ][1, ]
+    stage <- stage_for(pub_date, case$arg_date, case$dec_date)
+    if (is.na(stage)) next
+
+    rows[[length(rows) + 1]] <- data.frame(
+      newspaper = paper, article_id = article_id, pub_date = format(pub_date),
+      headline = a[["Headline"]], caseId = case$caseId, caseName = case$caseName,
+      stage = stage, confidence = match$confidence, evidence = match$evidence,
+      stringsAsFactors = FALSE)
+  }
+}
+
+length(rows)
+```
+
+## 9. Assemble + write identifications
+
+```{r write-identifications}
+identifications <- if (length(rows)) do.call(rbind, rows) else
+  data.frame(newspaper = character(), article_id = character(),
+             pub_date = character(), headline = character(),
+             caseId = character(), caseName = character(),
+             stage = character(), confidence = numeric(), evidence = character())
+
+write.csv(identifications, "output/article_case_identifications.csv", row.names = FALSE)
+head(identifications)
+```
+
+## 10. Aggregate to Stories_csn (case × stage × newspaper)
+
+```{r stories}
+if (nrow(identifications)) {
+  stories <- aggregate(list(n_stories = rep(1L, nrow(identifications))),
+                       by = list(caseId    = identifications$caseId,
+                                 caseName  = identifications$caseName,
+                                 newspaper = identifications$newspaper,
+                                 stage     = identifications$stage),
+                       FUN = sum)
+} else {
+  stories <- data.frame(caseId = character(), caseName = character(),
+                        newspaper = character(), stage = character(),
+                        n_stories = integer())
+}
+write.csv(stories, "output/stories_by_case_stage_paper.csv", row.names = FALSE)
+head(stories)
+```
+
+## 11. Summary
+
+```{r summary}
+cat("\n---\n")
+cat("Articles with a kept match:", nrow(identifications), "\n")
+cat("Distinct cases identified :", length(unique(identifications$caseId)), "\n")
+if (nrow(identifications)) print(table(identifications$stage))
+cat("Output written to Output/\n")
+```
